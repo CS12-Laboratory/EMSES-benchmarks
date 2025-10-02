@@ -1,0 +1,1084 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  Ks/call  Ks/call  name    
+ 57.86   4671.83  4671.83    10000     0.00     0.00  psolve_
+ 22.65   6500.37  1828.54    30001     0.00     0.00  charge_
+  4.60   6871.86   371.49                             impi_shm_progress
+  3.58   7160.54   288.68                             MPIR_Progress_hook_exec_on_vci
+  2.89   7393.78   233.24    10003     0.00     0.00  move_to_sendbuf_primary
+  1.94   7550.25   156.47    10002     0.00     0.00  m_esses_mp_esses_mainstep_
+  1.40   7663.22   112.97                             MPIDI_Progress_test
+  0.74   7722.61    59.39                             MPIDI_OFI_progress
+  0.69   7778.57    55.96                             impi_shm_bcast
+  0.52   7820.54    41.97                             progress_rings
+  0.45   7856.58    36.04                             MPIDI_OFI_get_buffered
+  0.39   7888.38    31.80    20002     0.00     0.00  m_grad_ema_mp_grad_ema_update_rhobk_
+  0.34   7916.17    27.79    10000     0.00     0.00  psuper1_
+  0.29   7939.77    23.60                             MPIDI_SHMI_progress
+  0.26   7960.54    20.77    10003     0.00     0.00  hdfdig_IP_calculate_output_data_
+  0.20   7976.65    16.11    20002     0.00     0.00  m_esfield_mp_solve_poisson_
+  0.17   7990.61    13.96                             MPID_Progress_wait
+  0.15   8003.00    12.39                             MPID_Progress_completion_count_get
+  0.14   8014.59    11.59                             MPIDI_POSIX_progress
+  0.14   8025.84    11.25                             impi_shm_heap_progress
+  0.12   8035.29     9.45                             progress_deserialization
+  0.06   8040.05     4.76                             I_MPI_memcpy_movsb
+  0.05   8044.28     4.23                             bdw_memcpy_write
+  0.04   8047.79     3.51 131347981     0.00     0.00  pcg64_random_double53
+  0.04   8051.08     3.29                             psort_comp
+  0.02   8052.94     1.86    20000     0.00     0.00  exchange_particles
+  0.02   8054.75     1.81                             MPII_Segment_manipulate
+  0.02   8056.33     1.58                             MPIDI_SHMGR_release_generic
+  0.02   8057.72     1.39                             impi_shm_reduce
+  0.02   8059.06     1.34                             MPIDI_SHMGR_Gather_generic
+  0.02   8060.35     1.29        1     0.00     0.00  capmtx_
+  0.01   8061.54     1.19                             __I_MPI___intel_avx_rep_memcpy
+  0.01   8062.70     1.16                             index_m2m
+  0.01   8063.62     0.92                             progress_serialization_frame
+  0.01   8064.51     0.89    40004     0.00     0.00  m_poisson_comm_mp_rh2poi_
+  0.01   8065.32     0.81        2     0.00     0.00  m_particle_injection_mp_inject_from_outer_boundary_
+  0.01   8066.01     0.69 16096408     0.00     0.00  psuper1_IP_current_deposition_
+  0.01   8066.67     0.66                             MPIDU_Init_shm_barrier
+  0.01   8067.28     0.61                             vector_m2m
+  0.01   8067.87     0.59    50005     0.00     0.00  add_boundary_charge_
+  0.01   8068.43     0.56                             MPID_Progress_idle_timer_tick
+  0.01   8068.95     0.52                             contig_pack_to_iov
+  0.01   8069.44     0.49                             MPIDI_POSIX_Bcast_intra_numa_aware
+  0.00   8069.82     0.38        1     0.00     0.00  chgntr_
+  0.00   8070.20     0.38                             impi_free
+  0.00   8070.52     0.32                             deserialization_from_cell
+  0.00   8070.82     0.30                             impi_shm_isend
+  0.00   8071.05     0.23                             I_MPI_memcpy_sse
+  0.00   8071.25     0.20                             MPIDIG_send_origin_cb
+  0.00   8071.44     0.19                             impi_malloc
+  0.00   8071.62     0.18        1     0.00     0.00  inipcl_
+  0.00   8071.80     0.18                             inject_cell
+  0.00   8071.98     0.18                             recv_target_cmpl_cb
+  0.00   8072.15     0.17                             MPIDIG_send_target_msg_cb
+  0.00   8072.30     0.15 16096408     0.00     0.00  oh2_inject_particle
+  0.00   8072.40     0.10                             progress_serialization
+  0.00   8072.49     0.09        1     0.00     0.00  save_esdat_
+  0.00   8072.58     0.09                             MPIR_Sendrecv_impl
+  0.00   8072.67     0.09                             memcpy_loop_loadu_store_sse
+  0.00   8072.75     0.08                             MPIR_Request_create
+  0.00   8072.83     0.08                             burst_alloc_forward_cells
+  0.00   8072.90     0.07                             MPIDIG_enqueue_unexp
+  0.00   8072.97     0.07                             MPID_Progress_yield
+  0.00   8073.04     0.07                             PMPI_Isend
+  0.00   8073.10     0.06                             MPIDIG_do_irecv
+  0.00   8073.15     0.05    10003     0.00     0.00  hdfdig_IP_output_field_data_
+  0.00   8073.20     0.05                             I_MPI_memcpy_multipage_sse
+  0.00   8073.25     0.05                             MPIDI_POSIX_eager_recv_posted_hook
+  0.00   8073.30     0.05                             MPL_wtime_acc
+  0.00   8073.35     0.05                             new_cell
+  0.00   8073.39     0.04    10003     0.00     0.00  transbound2
+  0.00   8073.43     0.04        1     0.00     0.00  rescal_
+  0.00   8073.47     0.04                             MPIC_Sendrecv
+  0.00   8073.51     0.04                             MPIR_Waitall
+  0.00   8073.55     0.04                             MPIU_Selection_find_entry
+  0.00   8073.59     0.04                             PMPI_Sendrecv
+  0.00   8073.63     0.04                             noinline_progress
+  0.00   8073.66     0.03    70005     0.00     0.00  oh3_exchange_borders_
+  0.00   8073.69     0.03                             MPIDIG_dequeue_unexp
+  0.00   8073.72     0.03                             MPIR_Request_completion_processing
+  0.00   8073.75     0.03                             MPIR_Request_free
+  0.00   8073.78     0.03                             MPIR_T_cvar_init
+  0.00   8073.81     0.03                             PMPI_Irecv
+  0.00   8073.84     0.03                             memcpy_loop_load_store_sse
+  0.00   8073.86     0.02    40008     0.00     0.00  sumcount_
+  0.00   8073.88     0.02    10002     0.00     0.00  m_str_mp_int_to_str_
+  0.00   8073.90     0.02    10001     0.00     0.00  frmttd_
+  0.00   8073.92     0.02        1     0.00     0.00  inifld_
+  0.00   8073.94     0.02        1     0.00     0.01  m_esses_mp_esses_initialize_
+  0.00   8073.96     0.02                             I_MPI_memcpy_compiler_noarch
+  0.00   8073.98     0.02                             MPIDI_POSIX_coll_select
+  0.00   8074.00     0.02                             MPIDI_coll_invoke
+  0.00   8074.02     0.02                             MPII_Dataloop_stackelm_load
+  0.00   8074.04     0.02                             PMPI_Reduce
+  0.00   8074.06     0.02                             __I_MPI__intel_fast_memcpy
+  0.00   8074.08     0.02                             impi_reduce_local_io4way
+  0.00   8074.09     0.01 16096408     0.00     0.00  oh2_inject_particle_
+  0.00   8074.10     0.01    10003     0.00     0.00  hdfdig_IP_output_particle_data_
+  0.00   8074.11     0.01    10003     0.00     0.00  oh3_transbound_
+  0.00   8074.12     0.01    10003     0.00     0.00  transbound1
+  0.00   8074.13     0.01    10001     0.00     0.00  psuper3_
+  0.00   8074.14     0.01    10000     0.00     0.00  m_surfaces_mp_add_surfaces_
+  0.00   8074.15     0.01        1     0.00     0.00  getccl_
+  0.00   8074.16     0.01                             MPIC_Ssend
+  0.00   8074.17     0.01                             MPIC_Wait
+  0.00   8074.18     0.01                             MPIDIG_isend_impl
+  0.00   8074.19     0.01                             MPIDI_GPU_request_create_hook
+  0.00   8074.20     0.01                             MPIDI_OFI_mpi_comm_collective_selection_finalize
+  0.00   8074.21     0.01                             MPIDI_anysrc_free_partner
+  0.00   8074.22     0.01                             MPID_Progress_idle_timer_stop
+  0.00   8074.23     0.01                             MPID_Progress_test_impl
+  0.00   8074.24     0.01                             MPII_Dataloop_alloc_and_copy
+  0.00   8074.25     0.01                             MPII_Dataloop_update
+  0.00   8074.26     0.01                             MPIR_Datatype_iscontig
+  0.00   8074.27     0.01                             MPIR_Ext_datatype_iscommitted
+  0.00   8074.28     0.01                             MPIR_Handle_get_ptr_indirect
+  0.00   8074.29     0.01                             MPIR_Reduce_local
+  0.00   8074.30     0.01                             MPIR_Request_create
+  0.00   8074.31     0.01                             MPIR_Request_free
+  0.00   8074.32     0.01                             MPIR_Segment_alloc
+  0.00   8074.33     0.01                             MPIR_Type_create_indexed_block_impl
+  0.00   8074.34     0.01                             MPIR_Type_get_contents_large_impl
+  0.00   8074.35     0.01                             MPIR_Type_get_true_extent_impl
+  0.00   8074.36     0.01                             MPIR_Typerep_iov_len
+  0.00   8074.37     0.01                             MPIR_Typerep_ipack
+  0.00   8074.38     0.01                             MPIR_Typerep_iunpack
+  0.00   8074.39     0.01                             MPIR_Waitall_impl
+  0.00   8074.40     0.01                             MPI_ALLREDUCE
+  0.00   8074.41     0.01                             MPI_Allreduce
+  0.00   8074.42     0.01                             MPI_Type_get_true_extent
+  0.00   8074.43     0.01                             inflate_fast
+  0.00   8074.44     0.01                             inject
+  0.00   8074.45     0.01                             mpi_waitall__
+  0.00   8074.46     0.01                             pmpi_isend_
+  0.00   8074.47     0.01                             update_type_blockindexed
+  0.00   8074.47     0.00  2359296     0.00     0.00  oh3_map_particle_to_subdomain
+  0.00   8074.47     0.00  2359296     0.00     0.00  oh3_map_particle_to_subdomain_
+  0.00   8074.47     0.00    70007     0.00     0.00  m_poisson_comm_mp_setup_domain_
+  0.00   8074.47     0.00    40004     0.00     0.00  m_poisson_mp_poisson_
+  0.00   8074.47     0.00    30003     0.00     0.00  m_poisson_comm_mp_gather_phi_from_work_
+  0.00   8074.47     0.00    30003     0.00     0.00  m_poisson_comm_mp_poi2phi_
+  0.00   8074.47     0.00    10003     0.00     0.00  hdfdig_
+  0.00   8074.47     0.00    10001     0.00     0.00  m_esses_mp_esses_charge_
+  0.00   8074.47     0.00    10000     0.00     0.00  m_boundary_mp_get_default_extent_
+  0.00   8074.47     0.00    10000     0.00     0.00  m_objects_mp_add_objects_
+  0.00   8074.47     0.00    10000     0.00     0.00  m_plane_boundary_mp_planexyz_is_overlap_
+  0.00   8074.47     0.00    10000     0.00     0.00  m_surfacesadd_surfaces_mp_add_flat_surface_
+  0.00   8074.47     0.00      624     0.00     0.00  getccl_IP_chk_dupli_
+  0.00   8074.47     0.00      253     0.00     0.00  hdf5io_mp_wrt3d_p_
+  0.00   8074.47     0.00       40     0.00     0.00  particle_sort_
+  0.00   8074.47     0.00       25     0.00     0.00  hdf5io_mp_hdfclose_g_
+  0.00   8074.47     0.00        6     0.00     0.00  lemses_mp_arymod_
+  0.00   8074.47     0.00        5     0.00     0.00  m_poisson_boundary_condition_mp_adjust_rho_tilde_axis_
+  0.00   8074.47     0.00        4     0.00     0.00  external_interface_mp_drann0s_
+  0.00   8074.47     0.00        3     0.00     0.00  m_logging_mp_get_env_
+  0.00   8074.47     0.00        3     0.00     0.00  set_border_exchange
+  0.00   8074.47     0.00        2     0.00     0.00  defmpi_
+  0.00   8074.47     0.00        2     0.00     0.00  external_interface_mp_randinit0_
+  0.00   8074.47     0.00        2     0.00     0.00  inifft_
+  0.00   8074.47     0.00        1     0.00     7.00  MAIN__
+  0.00   8074.47     0.00        1     0.00     0.00  chkprm_
+  0.00   8074.47     0.00        1     0.00     0.00  digset_
+  0.00   8074.47     0.00        1     0.00     0.00  hdf5io_mp_hdfinit_
+  0.00   8074.47     0.00        1     0.00     0.00  init2
+  0.00   8074.47     0.00        1     0.00     0.00  inital_
+  0.00   8074.47     0.00        1     0.00     0.00  inital_IP_getgcd_
+  0.00   8074.47     0.00        1     0.00     0.00  inital_IP_lediv_
+  0.00   8074.47     0.00        1     0.00     0.00  input_
+  0.00   8074.47     0.00        1     0.00     0.00  input_IP_maybe_read_continued_snapshot_header_
+  0.00   8074.47     0.00        1     0.00     0.00  m_grad_ema_mp_grad_ema_init_
+  0.00   8074.47     0.00        1     0.00     0.00  m_input_parameters_mp_iparams_reset_defaults_
+  0.00   8074.47     0.00        1     0.00     0.00  m_logging_mp_logging_initialize_
+  0.00   8074.47     0.00        1     0.00     0.00  m_particle_injection_mp_calculate_area_of_particle_emission_
+  0.00   8074.47     0.00        1     0.00     0.00  m_particle_injection_mp_inipin_
+  0.00   8074.47     0.00        1     0.00     0.00  m_particle_injection_mp_initialize_inipin_
+  0.00   8074.47     0.00        1     0.00     0.00  namels_mp_read_namelist_
+  0.00   8074.47     0.00        1     0.00     0.00  oh1_fam_comm_
+  0.00   8074.47     0.00        1     0.00     0.00  oh2_max_local_particles
+  0.00   8074.47     0.00        1     0.00     0.00  oh2_max_local_particles_
+  0.00   8074.47     0.00        1     0.00     0.00  oh3_init_
+  0.00   8074.47     0.00        1     0.00     0.00  ohinit_
+  0.00   8074.47     0.00        1     0.00     0.00  pcg64_create
+  0.00   8074.47     0.00        1     0.00     0.00  stdlib_hash_64bit.stdlib_hash_64bit_spookyv2_mp_spookyhash_short_
+  0.00   8074.47     0.00        1     0.00     0.00  stdlib_hash_64bit_mp_spookyhash_128_
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2018 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 4 byte(s) for 0.00% of 8074.47 seconds
+
+index % time    self  children    called     name
+                0.00 6997.30       1/1           main [2]
+[1]     86.7    0.00 6997.30       1         MAIN__ [1]
+              156.44 6835.12   10000/10002       m_esses_mp_esses_mainstep_ [3]
+                0.02    5.60       1/1           m_esses_mp_esses_initialize_ [28]
+                0.09    0.00       1/1           save_esdat_ [65]
+                0.00    0.02       1/10003       oh3_transbound_ [9]
+                0.00    0.00       1/10003       hdfdig_ [20]
+                0.00    0.00       1/1           hdf5io_mp_hdfinit_ [167]
+                0.00    0.00       1/1           oh1_fam_comm_ [179]
+                0.00    0.00       1/1           input_ [171]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]     86.7    0.00 6997.30                 main [2]
+                0.00 6997.30       1/1           MAIN__ [1]
+-----------------------------------------------
+                               20000             m_esses_mp_esses_mainstep_ [3]
+                0.03    1.37       2/10002       m_esses_mp_esses_initialize_ [28]
+              156.44 6835.12   10000/10002       MAIN__ [1]
+[3]     86.6  156.47 6836.49   10002+20000   m_esses_mp_esses_mainstep_ [3]
+             4671.83    0.01   10000/10000       psolve_ [4]
+             1218.99    0.00   20000/30001       charge_ [5]
+                0.00  610.10   10000/10001       m_esses_mp_esses_charge_ [6]
+                0.01  233.22   10000/10003       oh3_transbound_ [9]
+               31.80    0.22   20000/20002       m_grad_ema_mp_grad_ema_update_rhobk_ [17]
+               27.79    3.00   10000/10000       psuper1_ [18]
+                0.00   21.05   10000/10003       hdfdig_ [20]
+               16.11    0.44   20000/20002       m_esfield_mp_solve_poisson_ [22]
+                1.86    0.00   20000/20000       exchange_particles [33]
+                0.02    0.00   10000/10001       frmttd_ [95]
+                0.02    0.00   10000/10002       m_str_mp_int_to_str_ [94]
+                0.01    0.00   10000/10001       psuper3_ [107]
+                0.01    0.00   20000/70005       oh3_exchange_borders_ [85]
+                0.00    0.00   10000/131347981     pcg64_random_double53 [31]
+                0.00    0.00      38/40          particle_sort_ [156]
+                               20000             m_esses_mp_esses_mainstep_ [3]
+-----------------------------------------------
+             4671.83    0.01   10000/10000       m_esses_mp_esses_mainstep_ [3]
+[4]     57.9 4671.83    0.01   10000         psolve_ [4]
+                0.01    0.00   10000/10000       m_surfaces_mp_add_surfaces_ [108]
+                0.00    0.00   10000/10000       m_objects_mp_add_objects_ [151]
+-----------------------------------------------
+              609.55    0.00   10001/30001       m_esses_mp_esses_charge_ [6]
+             1218.99    0.00   20000/30001       m_esses_mp_esses_mainstep_ [3]
+[5]     22.6 1828.54    0.00   30001         charge_ [5]
+-----------------------------------------------
+                0.00    0.06       1/10001       m_esses_mp_esses_initialize_ [28]
+                0.00  610.10   10000/10001       m_esses_mp_esses_mainstep_ [3]
+[6]      7.6    0.00  610.17   10001         m_esses_mp_esses_charge_ [6]
+              609.55    0.00   10001/30001       charge_ [5]
+                0.59    0.00   50005/50005       add_boundary_charge_ [48]
+                0.02    0.00   50005/70005       oh3_exchange_borders_ [85]
+-----------------------------------------------
+                                                 <spontaneous>
+[7]      4.6  371.49    0.00                 impi_shm_progress [7]
+-----------------------------------------------
+                                                 <spontaneous>
+[8]      3.6  288.68    0.00                 MPIR_Progress_hook_exec_on_vci [8]
+-----------------------------------------------
+                0.00    0.02       1/10003       MAIN__ [1]
+                0.00    0.05       2/10003       m_esses_mp_esses_initialize_ [28]
+                0.01  233.22   10000/10003       m_esses_mp_esses_mainstep_ [3]
+[9]      2.9    0.01  233.29   10003         oh3_transbound_ [9]
+                0.04  233.25   10003/10003       transbound2 [10]
+-----------------------------------------------
+                0.04  233.25   10003/10003       oh3_transbound_ [9]
+[10]     2.9    0.04  233.25   10003         transbound2 [10]
+              233.24    0.00   10003/10003       move_to_sendbuf_primary [11]
+                0.01    0.00   10003/10003       transbound1 [106]
+-----------------------------------------------
+              233.24    0.00   10003/10003       transbound2 [10]
+[11]     2.9  233.24    0.00   10003         move_to_sendbuf_primary [11]
+-----------------------------------------------
+                                                 <spontaneous>
+[12]     1.4  112.97    0.00                 MPIDI_Progress_test [12]
+-----------------------------------------------
+                                                 <spontaneous>
+[13]     0.7   59.39    0.00                 MPIDI_OFI_progress [13]
+-----------------------------------------------
+                                                 <spontaneous>
+[14]     0.7   55.96    0.00                 impi_shm_bcast [14]
+-----------------------------------------------
+                                                 <spontaneous>
+[15]     0.5   41.97    0.00                 progress_rings [15]
+-----------------------------------------------
+                                                 <spontaneous>
+[16]     0.4   36.04    0.00                 MPIDI_OFI_get_buffered [16]
+-----------------------------------------------
+                0.00    0.00       2/20002       m_esses_mp_esses_initialize_ [28]
+               31.80    0.22   20000/20002       m_esses_mp_esses_mainstep_ [3]
+[17]     0.4   31.80    0.22   20002         m_grad_ema_mp_grad_ema_update_rhobk_ [17]
+                0.22    0.00   10001/40004       m_poisson_comm_mp_rh2poi_ [44]
+                0.00    0.00   10001/40004       m_poisson_mp_poisson_ [147]
+-----------------------------------------------
+               27.79    3.00   10000/10000       m_esses_mp_esses_mainstep_ [3]
+[18]     0.4   27.79    3.00   10000         psuper1_ [18]
+                2.15    0.00 80482040/131347981     pcg64_random_double53 [31]
+                0.69    0.00 16096408/16096408     psuper1_IP_current_deposition_ [45]
+                0.15    0.00 16096408/16096408     oh2_inject_particle [63]
+                0.01    0.00 16096408/16096408     oh2_inject_particle_ [104]
+-----------------------------------------------
+                                                 <spontaneous>
+[19]     0.3   23.60    0.00                 MPIDI_SHMI_progress [19]
+-----------------------------------------------
+                0.00    0.00       1/10003       MAIN__ [1]
+                0.00    0.00       2/10003       m_esses_mp_esses_initialize_ [28]
+                0.00   21.05   10000/10003       m_esses_mp_esses_mainstep_ [3]
+[20]     0.3    0.00   21.05   10003         hdfdig_ [20]
+               20.77    0.22   10003/10003       hdfdig_IP_calculate_output_data_ [21]
+                0.05    0.00   10003/10003       hdfdig_IP_output_field_data_ [74]
+                0.01    0.00   10003/10003       hdfdig_IP_output_particle_data_ [105]
+-----------------------------------------------
+               20.77    0.22   10003/10003       hdfdig_ [20]
+[21]     0.3   20.77    0.22   10003         hdfdig_IP_calculate_output_data_ [21]
+                0.22    0.00   10001/40004       m_poisson_comm_mp_rh2poi_ [44]
+                0.00    0.00   10001/40004       m_poisson_mp_poisson_ [147]
+                0.00    0.00   10001/30003       m_poisson_comm_mp_poi2phi_ [149]
+-----------------------------------------------
+                0.00    0.00       2/20002       m_esses_mp_esses_initialize_ [28]
+               16.11    0.44   20000/20002       m_esses_mp_esses_mainstep_ [3]
+[22]     0.2   16.11    0.45   20002         m_esfield_mp_solve_poisson_ [22]
+                0.45    0.00   20002/40004       m_poisson_comm_mp_rh2poi_ [44]
+                0.00    0.00   20002/40004       m_poisson_mp_poisson_ [147]
+                0.00    0.00   20002/30003       m_poisson_comm_mp_poi2phi_ [149]
+-----------------------------------------------
+                                                 <spontaneous>
+[23]     0.2   13.96    0.00                 MPID_Progress_wait [23]
+-----------------------------------------------
+                                                 <spontaneous>
+[24]     0.2   12.39    0.00                 MPID_Progress_completion_count_get [24]
+-----------------------------------------------
+                                                 <spontaneous>
+[25]     0.1   11.59    0.00                 MPIDI_POSIX_progress [25]
+-----------------------------------------------
+                                                 <spontaneous>
+[26]     0.1   11.25    0.00                 impi_shm_heap_progress [26]
+-----------------------------------------------
+                                                 <spontaneous>
+[27]     0.1    9.45    0.00                 progress_deserialization [27]
+-----------------------------------------------
+                0.02    5.60       1/1           MAIN__ [1]
+[28]     0.1    0.02    5.60       1         m_esses_mp_esses_initialize_ [28]
+                0.00    1.79       1/1           m_particle_injection_mp_inipin_ [36]
+                0.03    1.37       2/10002       m_esses_mp_esses_mainstep_ [3]
+                1.29    0.00       1/1           capmtx_ [40]
+                0.18    0.38       1/1           inipcl_ [50]
+                0.38    0.00       1/1           chgntr_ [53]
+                0.00    0.06       1/10001       m_esses_mp_esses_charge_ [6]
+                0.00    0.05       2/10003       oh3_transbound_ [9]
+                0.04    0.00       1/1           rescal_ [79]
+                0.02    0.00       1/1           inifld_ [96]
+                0.01    0.00       1/1           getccl_ [109]
+                0.00    0.00       2/10003       hdfdig_ [20]
+                0.00    0.00       2/20002       m_grad_ema_mp_grad_ema_update_rhobk_ [17]
+                0.00    0.00       2/20002       m_esfield_mp_solve_poisson_ [22]
+                0.00    0.00       1/10001       frmttd_ [95]
+                0.00    0.00       1/10001       psuper3_ [107]
+                0.00    0.00       1/1           inital_ [141]
+                0.00    0.00       2/40          particle_sort_ [156]
+                0.00    0.00       1/1           m_logging_mp_logging_initialize_ [175]
+                0.00    0.00       1/1           ohinit_ [183]
+                0.00    0.00       1/1           m_grad_ema_mp_grad_ema_init_ [173]
+                0.00    0.00       1/624         getccl_IP_chk_dupli_ [154]
+                0.00    0.00       1/1           chkprm_ [165]
+                0.00    0.00       1/1           digset_ [166]
+-----------------------------------------------
+                                                 <spontaneous>
+[29]     0.1    4.76    0.00                 I_MPI_memcpy_movsb [29]
+-----------------------------------------------
+                                                 <spontaneous>
+[30]     0.1    4.23    0.00                 bdw_memcpy_write [30]
+-----------------------------------------------
+                0.00    0.00       2/131347981     external_interface_mp_drann0s_ [142]
+                0.00    0.00       3/131347981     inital_ [141]
+                0.00    0.00   10000/131347981     m_esses_mp_esses_mainstep_ [3]
+                0.38    0.00 14155776/131347981     inipcl_ [50]
+                0.98    0.00 36700160/131347981     m_particle_injection_mp_inject_from_outer_boundary_ [35]
+                2.15    0.00 80482040/131347981     psuper1_ [18]
+[31]     0.0    3.51    0.00 131347981         pcg64_random_double53 [31]
+-----------------------------------------------
+                                                 <spontaneous>
+[32]     0.0    3.29    0.00                 psort_comp [32]
+-----------------------------------------------
+                1.86    0.00   20000/20000       m_esses_mp_esses_mainstep_ [3]
+[33]     0.0    1.86    0.00   20000         exchange_particles [33]
+-----------------------------------------------
+                                                 <spontaneous>
+[34]     0.0    1.81    0.00                 MPII_Segment_manipulate [34]
+-----------------------------------------------
+                                  16             m_particle_injection_mp_inject_from_outer_boundary_ [35]
+                0.81    0.98       2/2           m_particle_injection_mp_inipin_ [36]
+[35]     0.0    0.81    0.98       2+16      m_particle_injection_mp_inject_from_outer_boundary_ [35]
+                0.98    0.00 36700160/131347981     pcg64_random_double53 [31]
+                0.00    0.00       6/6           lemses_mp_arymod_ [158]
+                                  16             m_particle_injection_mp_inject_from_outer_boundary_ [35]
+-----------------------------------------------
+                0.00    1.79       1/1           m_esses_mp_esses_initialize_ [28]
+[36]     0.0    0.00    1.79       1         m_particle_injection_mp_inipin_ [36]
+                0.81    0.98       2/2           m_particle_injection_mp_inject_from_outer_boundary_ [35]
+                0.00    0.00       1/1           m_particle_injection_mp_initialize_inipin_ [177]
+                0.00    0.00       1/1           m_particle_injection_mp_calculate_area_of_particle_emission_ [176]
+-----------------------------------------------
+                                                 <spontaneous>
+[37]     0.0    1.58    0.00                 MPIDI_SHMGR_release_generic [37]
+-----------------------------------------------
+                                                 <spontaneous>
+[38]     0.0    1.39    0.00                 impi_shm_reduce [38]
+-----------------------------------------------
+                                                 <spontaneous>
+[39]     0.0    1.34    0.00                 MPIDI_SHMGR_Gather_generic [39]
+-----------------------------------------------
+                1.29    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[40]     0.0    1.29    0.00       1         capmtx_ [40]
+-----------------------------------------------
+                                                 <spontaneous>
+[41]     0.0    1.19    0.00                 __I_MPI___intel_avx_rep_memcpy [41]
+-----------------------------------------------
+                                                 <spontaneous>
+[42]     0.0    1.16    0.00                 index_m2m [42]
+-----------------------------------------------
+                                                 <spontaneous>
+[43]     0.0    0.92    0.00                 progress_serialization_frame [43]
+-----------------------------------------------
+                0.22    0.00   10001/40004       hdfdig_IP_calculate_output_data_ [21]
+                0.22    0.00   10001/40004       m_grad_ema_mp_grad_ema_update_rhobk_ [17]
+                0.45    0.00   20002/40004       m_esfield_mp_solve_poisson_ [22]
+[44]     0.0    0.89    0.00   40004         m_poisson_comm_mp_rh2poi_ [44]
+                0.00    0.00   40004/70007       m_poisson_comm_mp_setup_domain_ [146]
+-----------------------------------------------
+                0.69    0.00 16096408/16096408     psuper1_ [18]
+[45]     0.0    0.69    0.00 16096408         psuper1_IP_current_deposition_ [45]
+-----------------------------------------------
+                                                 <spontaneous>
+[46]     0.0    0.66    0.00                 MPIDU_Init_shm_barrier [46]
+-----------------------------------------------
+                                                 <spontaneous>
+[47]     0.0    0.61    0.00                 vector_m2m [47]
+-----------------------------------------------
+                0.59    0.00   50005/50005       m_esses_mp_esses_charge_ [6]
+[48]     0.0    0.59    0.00   50005         add_boundary_charge_ [48]
+-----------------------------------------------
+                                                 <spontaneous>
+[49]     0.0    0.56    0.00                 MPID_Progress_idle_timer_tick [49]
+-----------------------------------------------
+                0.18    0.38       1/1           m_esses_mp_esses_initialize_ [28]
+[50]     0.0    0.18    0.38       1         inipcl_ [50]
+                0.38    0.00 14155776/131347981     pcg64_random_double53 [31]
+                0.00    0.00 2359296/2359296     oh3_map_particle_to_subdomain [144]
+                0.00    0.00 2359296/2359296     oh3_map_particle_to_subdomain_ [145]
+-----------------------------------------------
+                                                 <spontaneous>
+[51]     0.0    0.52    0.00                 contig_pack_to_iov [51]
+-----------------------------------------------
+                                                 <spontaneous>
+[52]     0.0    0.49    0.00                 MPIDI_POSIX_Bcast_intra_numa_aware [52]
+-----------------------------------------------
+                0.38    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[53]     0.0    0.38    0.00       1         chgntr_ [53]
+-----------------------------------------------
+                                                 <spontaneous>
+[54]     0.0    0.38    0.00                 impi_free [54]
+-----------------------------------------------
+                                                 <spontaneous>
+[55]     0.0    0.32    0.00                 deserialization_from_cell [55]
+-----------------------------------------------
+                                                 <spontaneous>
+[56]     0.0    0.30    0.00                 impi_shm_isend [56]
+-----------------------------------------------
+                                                 <spontaneous>
+[57]     0.0    0.23    0.00                 I_MPI_memcpy_sse [57]
+-----------------------------------------------
+                                                 <spontaneous>
+[58]     0.0    0.20    0.00                 MPIDIG_send_origin_cb [58]
+-----------------------------------------------
+                                                 <spontaneous>
+[59]     0.0    0.19    0.00                 impi_malloc [59]
+-----------------------------------------------
+                                                 <spontaneous>
+[60]     0.0    0.18    0.00                 inject_cell [60]
+-----------------------------------------------
+                                                 <spontaneous>
+[61]     0.0    0.18    0.00                 recv_target_cmpl_cb [61]
+-----------------------------------------------
+                                                 <spontaneous>
+[62]     0.0    0.17    0.00                 MPIDIG_send_target_msg_cb [62]
+-----------------------------------------------
+                0.15    0.00 16096408/16096408     psuper1_ [18]
+[63]     0.0    0.15    0.00 16096408         oh2_inject_particle [63]
+-----------------------------------------------
+                                                 <spontaneous>
+[64]     0.0    0.10    0.00                 progress_serialization [64]
+-----------------------------------------------
+                0.09    0.00       1/1           MAIN__ [1]
+[65]     0.0    0.09    0.00       1         save_esdat_ [65]
+-----------------------------------------------
+                                                 <spontaneous>
+[66]     0.0    0.09    0.00                 MPIR_Sendrecv_impl [66]
+-----------------------------------------------
+                                                 <spontaneous>
+[67]     0.0    0.09    0.00                 memcpy_loop_loadu_store_sse [67]
+-----------------------------------------------
+                                                 <spontaneous>
+[68]     0.0    0.08    0.00                 MPIR_Request_create [68]
+-----------------------------------------------
+                                                 <spontaneous>
+[69]     0.0    0.08    0.00                 burst_alloc_forward_cells [69]
+-----------------------------------------------
+                                                 <spontaneous>
+[70]     0.0    0.07    0.00                 MPIDIG_enqueue_unexp [70]
+-----------------------------------------------
+                                                 <spontaneous>
+[71]     0.0    0.07    0.00                 MPID_Progress_yield [71]
+-----------------------------------------------
+                                                 <spontaneous>
+[72]     0.0    0.07    0.00                 PMPI_Isend [72]
+-----------------------------------------------
+                                                 <spontaneous>
+[73]     0.0    0.06    0.00                 MPIDIG_do_irecv [73]
+-----------------------------------------------
+                0.05    0.00   10003/10003       hdfdig_ [20]
+[74]     0.0    0.05    0.00   10003         hdfdig_IP_output_field_data_ [74]
+                0.00    0.00       2/10002       m_str_mp_int_to_str_ [94]
+                0.00    0.00     253/253         hdf5io_mp_wrt3d_p_ [155]
+                0.00    0.00      25/25          hdf5io_mp_hdfclose_g_ [157]
+-----------------------------------------------
+                                                 <spontaneous>
+[75]     0.0    0.05    0.00                 I_MPI_memcpy_multipage_sse [75]
+-----------------------------------------------
+                                                 <spontaneous>
+[76]     0.0    0.05    0.00                 MPIDI_POSIX_eager_recv_posted_hook [76]
+-----------------------------------------------
+                                                 <spontaneous>
+[77]     0.0    0.05    0.00                 MPL_wtime_acc [77]
+-----------------------------------------------
+                                                 <spontaneous>
+[78]     0.0    0.05    0.00                 new_cell [78]
+-----------------------------------------------
+                0.04    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[79]     0.0    0.04    0.00       1         rescal_ [79]
+-----------------------------------------------
+                                                 <spontaneous>
+[80]     0.0    0.04    0.00                 MPIC_Sendrecv [80]
+-----------------------------------------------
+                                                 <spontaneous>
+[81]     0.0    0.04    0.00                 MPIR_Waitall [81]
+-----------------------------------------------
+                                                 <spontaneous>
+[82]     0.0    0.04    0.00                 MPIU_Selection_find_entry [82]
+-----------------------------------------------
+                                                 <spontaneous>
+[83]     0.0    0.04    0.00                 PMPI_Sendrecv [83]
+-----------------------------------------------
+                                                 <spontaneous>
+[84]     0.0    0.04    0.00                 noinline_progress [84]
+-----------------------------------------------
+                0.01    0.00   20000/70005       m_esses_mp_esses_mainstep_ [3]
+                0.02    0.00   50005/70005       m_esses_mp_esses_charge_ [6]
+[85]     0.0    0.03    0.00   70005         oh3_exchange_borders_ [85]
+-----------------------------------------------
+                                                 <spontaneous>
+[86]     0.0    0.03    0.00                 MPIDIG_dequeue_unexp [86]
+-----------------------------------------------
+                                                 <spontaneous>
+[87]     0.0    0.01    0.02                 MPIR_Reduce_local [87]
+                0.02    0.00   40008/40008       sumcount_ [93]
+-----------------------------------------------
+                                                 <spontaneous>
+[88]     0.0    0.03    0.00                 MPIR_Request_completion_processing [88]
+-----------------------------------------------
+                                                 <spontaneous>
+[89]     0.0    0.03    0.00                 MPIR_Request_free [89]
+-----------------------------------------------
+                                                 <spontaneous>
+[90]     0.0    0.03    0.00                 MPIR_T_cvar_init [90]
+-----------------------------------------------
+                                                 <spontaneous>
+[91]     0.0    0.03    0.00                 PMPI_Irecv [91]
+-----------------------------------------------
+                                                 <spontaneous>
+[92]     0.0    0.03    0.00                 memcpy_loop_load_store_sse [92]
+-----------------------------------------------
+                0.02    0.00   40008/40008       MPIR_Reduce_local [87]
+[93]     0.0    0.02    0.00   40008         sumcount_ [93]
+-----------------------------------------------
+                0.00    0.00       2/10002       hdfdig_IP_output_field_data_ [74]
+                0.02    0.00   10000/10002       m_esses_mp_esses_mainstep_ [3]
+[94]     0.0    0.02    0.00   10002         m_str_mp_int_to_str_ [94]
+-----------------------------------------------
+                0.00    0.00       1/10001       m_esses_mp_esses_initialize_ [28]
+                0.02    0.00   10000/10001       m_esses_mp_esses_mainstep_ [3]
+[95]     0.0    0.02    0.00   10001         frmttd_ [95]
+-----------------------------------------------
+                0.02    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[96]     0.0    0.02    0.00       1         inifld_ [96]
+-----------------------------------------------
+                                                 <spontaneous>
+[97]     0.0    0.02    0.00                 I_MPI_memcpy_compiler_noarch [97]
+-----------------------------------------------
+                                                 <spontaneous>
+[98]     0.0    0.02    0.00                 MPIDI_POSIX_coll_select [98]
+-----------------------------------------------
+                                                 <spontaneous>
+[99]     0.0    0.02    0.00                 MPIDI_coll_invoke [99]
+-----------------------------------------------
+                                                 <spontaneous>
+[100]    0.0    0.02    0.00                 MPII_Dataloop_stackelm_load [100]
+-----------------------------------------------
+                                                 <spontaneous>
+[101]    0.0    0.02    0.00                 PMPI_Reduce [101]
+-----------------------------------------------
+                                                 <spontaneous>
+[102]    0.0    0.02    0.00                 impi_reduce_local_io4way [102]
+-----------------------------------------------
+                                                 <spontaneous>
+[103]    0.0    0.02    0.00                 __I_MPI__intel_fast_memcpy [103]
+-----------------------------------------------
+                0.01    0.00 16096408/16096408     psuper1_ [18]
+[104]    0.0    0.01    0.00 16096408         oh2_inject_particle_ [104]
+-----------------------------------------------
+                0.01    0.00   10003/10003       hdfdig_ [20]
+[105]    0.0    0.01    0.00   10003         hdfdig_IP_output_particle_data_ [105]
+-----------------------------------------------
+                0.01    0.00   10003/10003       transbound2 [10]
+[106]    0.0    0.01    0.00   10003         transbound1 [106]
+-----------------------------------------------
+                0.00    0.00       1/10001       m_esses_mp_esses_initialize_ [28]
+                0.01    0.00   10000/10001       m_esses_mp_esses_mainstep_ [3]
+[107]    0.0    0.01    0.00   10001         psuper3_ [107]
+-----------------------------------------------
+                0.01    0.00   10000/10000       psolve_ [4]
+[108]    0.0    0.01    0.00   10000         m_surfaces_mp_add_surfaces_ [108]
+                0.00    0.00   10000/10000       m_surfacesadd_surfaces_mp_add_flat_surface_ [153]
+-----------------------------------------------
+                0.01    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[109]    0.0    0.01    0.00       1         getccl_ [109]
+                0.00    0.00     623/624         getccl_IP_chk_dupli_ [154]
+-----------------------------------------------
+                                                 <spontaneous>
+[110]    0.0    0.01    0.00                 MPIC_Ssend [110]
+-----------------------------------------------
+                                                 <spontaneous>
+[111]    0.0    0.01    0.00                 MPIC_Wait [111]
+-----------------------------------------------
+                                                 <spontaneous>
+[112]    0.0    0.01    0.00                 MPIDIG_isend_impl [112]
+-----------------------------------------------
+                                                 <spontaneous>
+[113]    0.0    0.01    0.00                 MPIDI_GPU_request_create_hook [113]
+-----------------------------------------------
+                                                 <spontaneous>
+[114]    0.0    0.01    0.00                 MPIDI_OFI_mpi_comm_collective_selection_finalize [114]
+-----------------------------------------------
+                                                 <spontaneous>
+[115]    0.0    0.01    0.00                 MPIDI_anysrc_free_partner [115]
+-----------------------------------------------
+                                                 <spontaneous>
+[116]    0.0    0.01    0.00                 MPID_Progress_idle_timer_stop [116]
+-----------------------------------------------
+                                                 <spontaneous>
+[117]    0.0    0.01    0.00                 MPID_Progress_test_impl [117]
+-----------------------------------------------
+                                                 <spontaneous>
+[118]    0.0    0.01    0.00                 MPII_Dataloop_alloc_and_copy [118]
+-----------------------------------------------
+                                                 <spontaneous>
+[119]    0.0    0.01    0.00                 MPII_Dataloop_update [119]
+-----------------------------------------------
+                                                 <spontaneous>
+[120]    0.0    0.01    0.00                 MPIR_Datatype_iscontig [120]
+-----------------------------------------------
+                                                 <spontaneous>
+[121]    0.0    0.01    0.00                 MPIR_Ext_datatype_iscommitted [121]
+-----------------------------------------------
+                                                 <spontaneous>
+[122]    0.0    0.01    0.00                 MPIR_Handle_get_ptr_indirect [122]
+-----------------------------------------------
+                                                 <spontaneous>
+[123]    0.0    0.01    0.00                 MPIR_Request_create [123]
+-----------------------------------------------
+                                                 <spontaneous>
+[124]    0.0    0.01    0.00                 MPIR_Request_free [124]
+-----------------------------------------------
+                                                 <spontaneous>
+[125]    0.0    0.01    0.00                 MPIR_Segment_alloc [125]
+-----------------------------------------------
+                                                 <spontaneous>
+[126]    0.0    0.01    0.00                 MPIR_Type_create_indexed_block_impl [126]
+-----------------------------------------------
+                                                 <spontaneous>
+[127]    0.0    0.01    0.00                 MPIR_Type_get_contents_large_impl [127]
+-----------------------------------------------
+                                                 <spontaneous>
+[128]    0.0    0.01    0.00                 MPIR_Type_get_true_extent_impl [128]
+-----------------------------------------------
+                                                 <spontaneous>
+[129]    0.0    0.01    0.00                 MPIR_Typerep_iov_len [129]
+-----------------------------------------------
+                                                 <spontaneous>
+[130]    0.0    0.01    0.00                 MPIR_Typerep_ipack [130]
+-----------------------------------------------
+                                                 <spontaneous>
+[131]    0.0    0.01    0.00                 MPIR_Typerep_iunpack [131]
+-----------------------------------------------
+                                                 <spontaneous>
+[132]    0.0    0.01    0.00                 MPIR_Waitall_impl [132]
+-----------------------------------------------
+                                                 <spontaneous>
+[133]    0.0    0.01    0.00                 MPI_ALLREDUCE [133]
+-----------------------------------------------
+                                                 <spontaneous>
+[134]    0.0    0.01    0.00                 MPI_Allreduce [134]
+-----------------------------------------------
+                                                 <spontaneous>
+[135]    0.0    0.01    0.00                 MPI_Type_get_true_extent [135]
+-----------------------------------------------
+                                                 <spontaneous>
+[136]    0.0    0.01    0.00                 inflate_fast [136]
+-----------------------------------------------
+                                                 <spontaneous>
+[137]    0.0    0.01    0.00                 inject [137]
+-----------------------------------------------
+                                                 <spontaneous>
+[138]    0.0    0.01    0.00                 mpi_waitall__ [138]
+-----------------------------------------------
+                                                 <spontaneous>
+[139]    0.0    0.01    0.00                 pmpi_isend_ [139]
+-----------------------------------------------
+                                                 <spontaneous>
+[140]    0.0    0.01    0.00                 update_type_blockindexed [140]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[141]    0.0    0.00    0.00       1         inital_ [141]
+                0.00    0.00       3/131347981     pcg64_random_double53 [31]
+                0.00    0.00       4/4           external_interface_mp_drann0s_ [142]
+                0.00    0.00       2/2           defmpi_ [162]
+                0.00    0.00       2/2           inifft_ [164]
+                0.00    0.00       2/2           external_interface_mp_randinit0_ [163]
+                0.00    0.00       1/1           inital_IP_getgcd_ [169]
+                0.00    0.00       1/1           inital_IP_lediv_ [170]
+-----------------------------------------------
+                0.00    0.00       4/4           inital_ [141]
+[142]    0.0    0.00    0.00       4         external_interface_mp_drann0s_ [142]
+                0.00    0.00       2/131347981     pcg64_random_double53 [31]
+-----------------------------------------------
+[143]    0.0    0.00    0.00       2+2       <cycle 1 as a whole> [143]
+                0.00    0.00       3+6           set_border_exchange <cycle 1> [161]
+                0.00    0.00       1             init2 <cycle 1> [168]
+-----------------------------------------------
+                0.00    0.00 2359296/2359296     inipcl_ [50]
+[144]    0.0    0.00    0.00 2359296         oh3_map_particle_to_subdomain [144]
+-----------------------------------------------
+                0.00    0.00 2359296/2359296     inipcl_ [50]
+[145]    0.0    0.00    0.00 2359296         oh3_map_particle_to_subdomain_ [145]
+-----------------------------------------------
+                0.00    0.00   30003/70007       m_poisson_comm_mp_poi2phi_ [149]
+                0.00    0.00   40004/70007       m_poisson_comm_mp_rh2poi_ [44]
+[146]    0.0    0.00    0.00   70007         m_poisson_comm_mp_setup_domain_ [146]
+-----------------------------------------------
+                0.00    0.00   10001/40004       hdfdig_IP_calculate_output_data_ [21]
+                0.00    0.00   10001/40004       m_grad_ema_mp_grad_ema_update_rhobk_ [17]
+                0.00    0.00   20002/40004       m_esfield_mp_solve_poisson_ [22]
+[147]    0.0    0.00    0.00   40004         m_poisson_mp_poisson_ [147]
+-----------------------------------------------
+                0.00    0.00   30003/30003       m_poisson_comm_mp_poi2phi_ [149]
+[148]    0.0    0.00    0.00   30003         m_poisson_comm_mp_gather_phi_from_work_ [148]
+-----------------------------------------------
+                0.00    0.00   10001/30003       hdfdig_IP_calculate_output_data_ [21]
+                0.00    0.00   20002/30003       m_esfield_mp_solve_poisson_ [22]
+[149]    0.0    0.00    0.00   30003         m_poisson_comm_mp_poi2phi_ [149]
+                0.00    0.00   30003/70007       m_poisson_comm_mp_setup_domain_ [146]
+                0.00    0.00   30003/30003       m_poisson_comm_mp_gather_phi_from_work_ [148]
+-----------------------------------------------
+                0.00    0.00   10000/10000       m_plane_boundary_mp_planexyz_is_overlap_ [152]
+[150]    0.0    0.00    0.00   10000         m_boundary_mp_get_default_extent_ [150]
+-----------------------------------------------
+                0.00    0.00   10000/10000       psolve_ [4]
+[151]    0.0    0.00    0.00   10000         m_objects_mp_add_objects_ [151]
+-----------------------------------------------
+                0.00    0.00   10000/10000       m_surfacesadd_surfaces_mp_add_flat_surface_ [153]
+[152]    0.0    0.00    0.00   10000         m_plane_boundary_mp_planexyz_is_overlap_ [152]
+                0.00    0.00   10000/10000       m_boundary_mp_get_default_extent_ [150]
+-----------------------------------------------
+                0.00    0.00   10000/10000       m_surfaces_mp_add_surfaces_ [108]
+[153]    0.0    0.00    0.00   10000         m_surfacesadd_surfaces_mp_add_flat_surface_ [153]
+                0.00    0.00   10000/10000       m_plane_boundary_mp_planexyz_is_overlap_ [152]
+-----------------------------------------------
+                0.00    0.00       1/624         m_esses_mp_esses_initialize_ [28]
+                0.00    0.00     623/624         getccl_ [109]
+[154]    0.0    0.00    0.00     624         getccl_IP_chk_dupli_ [154]
+-----------------------------------------------
+                0.00    0.00     253/253         hdfdig_IP_output_field_data_ [74]
+[155]    0.0    0.00    0.00     253         hdf5io_mp_wrt3d_p_ [155]
+-----------------------------------------------
+                0.00    0.00       2/40          m_esses_mp_esses_initialize_ [28]
+                0.00    0.00      38/40          m_esses_mp_esses_mainstep_ [3]
+[156]    0.0    0.00    0.00      40         particle_sort_ [156]
+-----------------------------------------------
+                0.00    0.00      25/25          hdfdig_IP_output_field_data_ [74]
+[157]    0.0    0.00    0.00      25         hdf5io_mp_hdfclose_g_ [157]
+-----------------------------------------------
+                0.00    0.00       6/6           m_particle_injection_mp_inject_from_outer_boundary_ [35]
+[158]    0.0    0.00    0.00       6         lemses_mp_arymod_ [158]
+-----------------------------------------------
+                0.00    0.00       5/5           __libc_csu_init [7517]
+[159]    0.0    0.00    0.00       5         m_poisson_boundary_condition_mp_adjust_rho_tilde_axis_ [159]
+-----------------------------------------------
+                0.00    0.00       3/3           m_logging_mp_logging_initialize_ [175]
+[160]    0.0    0.00    0.00       3         m_logging_mp_get_env_ [160]
+-----------------------------------------------
+                                   6             set_border_exchange <cycle 1> [161]
+                                   1             init2 <cycle 1> [168]
+                0.00    0.00       2/2           oh3_init_ [182]
+[161]    0.0    0.00    0.00       3+6       set_border_exchange <cycle 1> [161]
+                                   1             init2 <cycle 1> [168]
+                                   6             set_border_exchange <cycle 1> [161]
+-----------------------------------------------
+                0.00    0.00       2/2           inital_ [141]
+[162]    0.0    0.00    0.00       2         defmpi_ [162]
+-----------------------------------------------
+                0.00    0.00       2/2           inital_ [141]
+[163]    0.0    0.00    0.00       2         external_interface_mp_randinit0_ [163]
+                0.00    0.00       1/1           stdlib_hash_64bit_mp_spookyhash_128_ [186]
+                0.00    0.00       1/1           pcg64_create [184]
+-----------------------------------------------
+                0.00    0.00       2/2           inital_ [141]
+[164]    0.0    0.00    0.00       2         inifft_ [164]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[165]    0.0    0.00    0.00       1         chkprm_ [165]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[166]    0.0    0.00    0.00       1         digset_ [166]
+-----------------------------------------------
+                0.00    0.00       1/1           MAIN__ [1]
+[167]    0.0    0.00    0.00       1         hdf5io_mp_hdfinit_ [167]
+-----------------------------------------------
+                                   1             set_border_exchange <cycle 1> [161]
+[168]    0.0    0.00    0.00       1         init2 <cycle 1> [168]
+                                   1             set_border_exchange <cycle 1> [161]
+-----------------------------------------------
+                0.00    0.00       1/1           inital_ [141]
+[169]    0.0    0.00    0.00       1         inital_IP_getgcd_ [169]
+-----------------------------------------------
+                0.00    0.00       1/1           inital_ [141]
+[170]    0.0    0.00    0.00       1         inital_IP_lediv_ [170]
+-----------------------------------------------
+                0.00    0.00       1/1           MAIN__ [1]
+[171]    0.0    0.00    0.00       1         input_ [171]
+                0.00    0.00       1/1           m_input_parameters_mp_iparams_reset_defaults_ [174]
+                0.00    0.00       1/1           namels_mp_read_namelist_ [178]
+                0.00    0.00       1/1           input_IP_maybe_read_continued_snapshot_header_ [172]
+-----------------------------------------------
+                0.00    0.00       1/1           input_ [171]
+[172]    0.0    0.00    0.00       1         input_IP_maybe_read_continued_snapshot_header_ [172]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[173]    0.0    0.00    0.00       1         m_grad_ema_mp_grad_ema_init_ [173]
+-----------------------------------------------
+                0.00    0.00       1/1           input_ [171]
+[174]    0.0    0.00    0.00       1         m_input_parameters_mp_iparams_reset_defaults_ [174]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[175]    0.0    0.00    0.00       1         m_logging_mp_logging_initialize_ [175]
+                0.00    0.00       3/3           m_logging_mp_get_env_ [160]
+-----------------------------------------------
+                0.00    0.00       1/1           m_particle_injection_mp_inipin_ [36]
+[176]    0.0    0.00    0.00       1         m_particle_injection_mp_calculate_area_of_particle_emission_ [176]
+-----------------------------------------------
+                0.00    0.00       1/1           m_particle_injection_mp_inipin_ [36]
+[177]    0.0    0.00    0.00       1         m_particle_injection_mp_initialize_inipin_ [177]
+-----------------------------------------------
+                0.00    0.00       1/1           input_ [171]
+[178]    0.0    0.00    0.00       1         namels_mp_read_namelist_ [178]
+-----------------------------------------------
+                0.00    0.00       1/1           MAIN__ [1]
+[179]    0.0    0.00    0.00       1         oh1_fam_comm_ [179]
+-----------------------------------------------
+                0.00    0.00       1/1           ohinit_ [183]
+[180]    0.0    0.00    0.00       1         oh2_max_local_particles [180]
+-----------------------------------------------
+                0.00    0.00       1/1           ohinit_ [183]
+[181]    0.0    0.00    0.00       1         oh2_max_local_particles_ [181]
+-----------------------------------------------
+                0.00    0.00       1/1           ohinit_ [183]
+[182]    0.0    0.00    0.00       1         oh3_init_ [182]
+                0.00    0.00       2/2           set_border_exchange <cycle 1> [161]
+-----------------------------------------------
+                0.00    0.00       1/1           m_esses_mp_esses_initialize_ [28]
+[183]    0.0    0.00    0.00       1         ohinit_ [183]
+                0.00    0.00       1/1           oh2_max_local_particles [180]
+                0.00    0.00       1/1           oh2_max_local_particles_ [181]
+                0.00    0.00       1/1           oh3_init_ [182]
+-----------------------------------------------
+                0.00    0.00       1/1           external_interface_mp_randinit0_ [163]
+[184]    0.0    0.00    0.00       1         pcg64_create [184]
+-----------------------------------------------
+                0.00    0.00       1/1           stdlib_hash_64bit_mp_spookyhash_128_ [186]
+[185]    0.0    0.00    0.00       1         stdlib_hash_64bit.stdlib_hash_64bit_spookyv2_mp_spookyhash_short_ [185]
+-----------------------------------------------
+                0.00    0.00       1/1           external_interface_mp_randinit0_ [163]
+[186]    0.0    0.00    0.00       1         stdlib_hash_64bit_mp_spookyhash_128_ [186]
+                0.00    0.00       1/1           stdlib_hash_64bit.stdlib_hash_64bit_spookyv2_mp_spookyhash_short_ [185]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2018 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+  [97] I_MPI_memcpy_compiler_noarch [134] MPI_Allreduce  [174] m_input_parameters_mp_iparams_reset_defaults_
+  [29] I_MPI_memcpy_movsb    [135] MPI_Type_get_true_extent [160] m_logging_mp_get_env_
+  [75] I_MPI_memcpy_multipage_sse [77] MPL_wtime_acc     [175] m_logging_mp_logging_initialize_
+  [57] I_MPI_memcpy_sse       [91] PMPI_Irecv            [151] m_objects_mp_add_objects_
+   [1] MAIN__                 [72] PMPI_Isend            [176] m_particle_injection_mp_calculate_area_of_particle_emission_
+  [80] MPIC_Sendrecv         [101] PMPI_Reduce            [36] m_particle_injection_mp_inipin_
+ [110] MPIC_Ssend             [83] PMPI_Sendrecv         [177] m_particle_injection_mp_initialize_inipin_
+ [111] MPIC_Wait              [41] __I_MPI___intel_avx_rep_memcpy [35] m_particle_injection_mp_inject_from_outer_boundary_
+  [86] MPIDIG_dequeue_unexp  [103] __I_MPI__intel_fast_memcpy [152] m_plane_boundary_mp_planexyz_is_overlap_
+  [73] MPIDIG_do_irecv        [48] add_boundary_charge_  [159] m_poisson_boundary_condition_mp_adjust_rho_tilde_axis_
+  [70] MPIDIG_enqueue_unexp   [30] bdw_memcpy_write      [148] m_poisson_comm_mp_gather_phi_from_work_
+ [112] MPIDIG_isend_impl      [69] burst_alloc_forward_cells [149] m_poisson_comm_mp_poi2phi_
+  [58] MPIDIG_send_origin_cb  [40] capmtx_                [44] m_poisson_comm_mp_rh2poi_
+  [62] MPIDIG_send_target_msg_cb [5] charge_             [146] m_poisson_comm_mp_setup_domain_
+ [113] MPIDI_GPU_request_create_hook [53] chgntr_        [147] m_poisson_mp_poisson_
+  [16] MPIDI_OFI_get_buffered [165] chkprm_               [94] m_str_mp_int_to_str_
+ [114] MPIDI_OFI_mpi_comm_collective_selection_finalize [51] contig_pack_to_iov [108] m_surfaces_mp_add_surfaces_
+  [13] MPIDI_OFI_progress    [162] defmpi_               [153] m_surfacesadd_surfaces_mp_add_flat_surface_
+  [52] MPIDI_POSIX_Bcast_intra_numa_aware [55] deserialization_from_cell [92] memcpy_loop_load_store_sse
+  [98] MPIDI_POSIX_coll_select [166] digset_              [67] memcpy_loop_loadu_store_sse
+  [76] MPIDI_POSIX_eager_recv_posted_hook [33] exchange_particles [11] move_to_sendbuf_primary
+  [25] MPIDI_POSIX_progress  [142] external_interface_mp_drann0s_ [138] mpi_waitall__
+  [12] MPIDI_Progress_test   [163] external_interface_mp_randinit0_ [178] namels_mp_read_namelist_
+  [39] MPIDI_SHMGR_Gather_generic [95] frmttd_            [78] new_cell
+  [37] MPIDI_SHMGR_release_generic [109] getccl_          [84] noinline_progress
+  [19] MPIDI_SHMI_progress   [154] getccl_IP_chk_dupli_  [179] oh1_fam_comm_
+ [115] MPIDI_anysrc_free_partner [157] hdf5io_mp_hdfclose_g_ [63] oh2_inject_particle
+  [99] MPIDI_coll_invoke     [167] hdf5io_mp_hdfinit_    [104] oh2_inject_particle_
+  [46] MPIDU_Init_shm_barrier [155] hdf5io_mp_wrt3d_p_   [180] oh2_max_local_particles
+  [24] MPID_Progress_completion_count_get [20] hdfdig_   [181] oh2_max_local_particles_
+ [116] MPID_Progress_idle_timer_stop [21] hdfdig_IP_calculate_output_data_ [85] oh3_exchange_borders_
+  [49] MPID_Progress_idle_timer_tick [74] hdfdig_IP_output_field_data_ [182] oh3_init_
+ [117] MPID_Progress_test_impl [105] hdfdig_IP_output_particle_data_ [144] oh3_map_particle_to_subdomain
+  [23] MPID_Progress_wait     [54] impi_free             [145] oh3_map_particle_to_subdomain_
+  [71] MPID_Progress_yield    [59] impi_malloc             [9] oh3_transbound_
+ [118] MPII_Dataloop_alloc_and_copy [102] impi_reduce_local_io4way [183] ohinit_
+ [100] MPII_Dataloop_stackelm_load [14] impi_shm_bcast   [156] particle_sort_
+ [119] MPII_Dataloop_update   [26] impi_shm_heap_progress [184] pcg64_create
+  [34] MPII_Segment_manipulate [56] impi_shm_isend        [31] pcg64_random_double53
+ [120] MPIR_Datatype_iscontig  [7] impi_shm_progress     [139] pmpi_isend_
+ [121] MPIR_Ext_datatype_iscommitted [38] impi_shm_reduce [27] progress_deserialization
+ [122] MPIR_Handle_get_ptr_indirect [42] index_m2m        [15] progress_rings
+   [8] MPIR_Progress_hook_exec_on_vci [136] inflate_fast  [64] progress_serialization
+  [87] MPIR_Reduce_local     [164] inifft_                [43] progress_serialization_frame
+  [88] MPIR_Request_completion_processing [96] inifld_     [4] psolve_
+  [68] MPIR_Request_create    [50] inipcl_                [32] psort_comp
+ [123] MPIR_Request_create   [168] init2                  [18] psuper1_
+ [124] MPIR_Request_free     [141] inital_                [45] psuper1_IP_current_deposition_
+  [89] MPIR_Request_free     [169] inital_IP_getgcd_     [107] psuper3_
+ [125] MPIR_Segment_alloc    [170] inital_IP_lediv_       [61] recv_target_cmpl_cb
+  [66] MPIR_Sendrecv_impl    [137] inject                 [79] rescal_
+  [90] MPIR_T_cvar_init       [60] inject_cell            [65] save_esdat_
+ [126] MPIR_Type_create_indexed_block_impl [171] input_  [161] set_border_exchange
+ [127] MPIR_Type_get_contents_large_impl [172] input_IP_maybe_read_continued_snapshot_header_ [185] stdlib_hash_64bit.stdlib_hash_64bit_spookyv2_mp_spookyhash_short_
+ [128] MPIR_Type_get_true_extent_impl [158] lemses_mp_arymod_ [186] stdlib_hash_64bit_mp_spookyhash_128_
+ [129] MPIR_Typerep_iov_len  [150] m_boundary_mp_get_default_extent_ [93] sumcount_
+ [130] MPIR_Typerep_ipack     [22] m_esfield_mp_solve_poisson_ [106] transbound1
+ [131] MPIR_Typerep_iunpack    [6] m_esses_mp_esses_charge_ [10] transbound2
+  [81] MPIR_Waitall           [28] m_esses_mp_esses_initialize_ [140] update_type_blockindexed
+ [132] MPIR_Waitall_impl       [3] m_esses_mp_esses_mainstep_ [47] vector_m2m
+  [82] MPIU_Selection_find_entry [173] m_grad_ema_mp_grad_ema_init_ [143] <cycle 1>
+ [133] MPI_ALLREDUCE          [17] m_grad_ema_mp_grad_ema_update_rhobk_
