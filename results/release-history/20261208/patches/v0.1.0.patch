@@ -1,0 +1,11 @@
+--- a/fpm.toml
++++ b/fpm.toml
+@@ -21,7 +21,7 @@
+ [dependencies]
+ futils = { git = "https://github.com/Nkzono99/futils" }
+ finbound = { git = "https://github.com/Nkzono99/finbound" }
+-mpifft-solver = { git = "https://github.com/Nkzono99/mpifft-solver.git" }
++mpifft-solver = { git = "https://github.com/Nkzono99/mpifft-solver.git", rev = "e1ccf0595718145caf8e57bf1d0f6bf5a17dfd9b" }
+ 
+ [[executable]]
+ name = "mpiemses3D"

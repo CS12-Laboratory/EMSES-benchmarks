@@ -1,18 +1,13 @@
 EXPS := hole probe spacecraft
 
-.DEFAULT_GOAL := exp_all
+.DEFAULT_GOAL := help
 
-.PHONY: exp_all compare_all
+.PHONY: help compare_all
 
-exp_all: $(addprefix exp_,$(EXPS))
+help:
+	python3.11 scripts/benchmark.py --help
 
 compare_all: $(addprefix compare_,$(EXPS))
-
-exp_%:
-	cd experiments/exp_$* && \
-	mymkdir --key emses . && \
-	preinp && \
-	mysbatch job-camphor.sh
 
 compare_%:
 	python3 scripts/compare_gprof.py \

@@ -1,0 +1,22 @@
+--- a/fpm.toml
++++ b/fpm.toml
+@@ -25,7 +25,7 @@
+ futils = { git = "https://github.com/Nkzono99/futils" }
+ finbound = { git = "https://github.com/Nkzono99/finbound" }
+ mpifft-solver = { git = "https://github.com/Nkzono99/mpifft-solver.git" }
+-ohhelpf = { git =  "https://github.com/Nkzono99/ohhelp-for-fpm" }
++ohhelpf = { git =  "https://github.com/CS12-Laboratory/ohhelp-for-fpm.git", rev = "d1cf0dd9b4fc5020f8c803928cab9f9ccba75c8b" }
+ 
+ [[executable]]
+ name = "mpiemses3D"
+--- a/build_in_systemD_kyoto.sh
++++ b/build_in_systemD_kyoto.sh
+@@ -38,7 +38,7 @@
+ export FPM_FFLAGS="$FPM_FFLAGS -Llib/mtarm/ -Ilib/mtarm"
+ export FPM_FFLAGS="$FPM_FFLAGS -Llib/psort/ -Ilib/psort"
+ 
+-export FPM_CFLAGS="$CC"
++export FPM_CFLAGS="$CFLAGS"
+ 
+ export FPM_LDFLAGS=
+ 

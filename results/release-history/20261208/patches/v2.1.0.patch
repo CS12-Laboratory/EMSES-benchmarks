@@ -1,0 +1,11 @@
+--- a/fpm.toml
++++ b/fpm.toml
+@@ -20,7 +20,7 @@
+ finbound = { git = "https://github.com/Nkzono99/finbound" }
+ mpifft-solver = { git = "https://github.com/Nkzono99/mpifft-solver.git" }
+ ctca = { git = "https://github.com/Nkzono99/cotocoa.git" }
+-ohhelpf = { git = "https://github.com/Nkzono99/ohhelp-for-fpm.git" }
++ohhelpf = { git = "https://github.com/CS12-Laboratory/ohhelp-for-fpm.git" }
+ 
+ [[executable]]
+ name = "mpiemses3D"

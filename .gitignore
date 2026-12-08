@@ -266,3 +266,6 @@ experiments/**/*
 !experiments/**/*.xlsx
 !experiments/exp*/
 # results/**/*.png
+
+# Release benchmark builds, runs and logs
+/benchmark-runs/

@@ -1,98 +1,94 @@
-# Benchmark Harness Repository
+# EMSES release benchmarks
 
-This repository contains the complete benchmarking harness for the MPI-based simulation code. It has been split out from the main simulation repository to allow independent development, versioning, and CI integration.
+MPIEMSES3D（EMSES）のリリースを Camphor（KUDPC System A）で同じ入力・同じ資源の短縮計算として実行し、
+ESSES（静電モード）のメインループの粒子処理速度を比べる。
+2026-12-08〜09 に公開リリース109タグ（v0.1.0〜v4.26.0）を計測した。
 
----
+![EMSES release history: main-loop particle throughput](results/release-history/20261208/throughput.png)
 
-## 🚀 Benchmark Results by Experiment
+各版の初回計測の処理速度。下端の四角は状態（ok、異常終了、210秒での打ち切り、物理差異、メインループのみ計測）。
+3回の中央値と範囲は [`throughput-error-bars.png`](results/release-history/20261208/throughput-error-bars.png)、
+v4.26.0 に対する速度比は [`trend-error-bars.png`](results/release-history/20261208/trend-error-bars.png)。
 
-| Experiment       | Plot                                           |
-|------------------|------------------------------------------------|
-| exp_hole         | ![hole](results/exp_hole/gprof_compare_hole.png)          |
-| exp_probe        | ![probe](results/exp_probe/gprof_compare_probe.png)       |
-| exp_spacecraft   | ![spacecraft](results/exp_spacecraft/gprof_compare_spacecraft.png) |
+## 2026-12 の結果
 
----
+- v4.26.0 は v4.25.0 より、同じ割り当てでの速度比の中央値で hole 1.64 倍、probe 2.63 倍、spacecraft 1.92 倍速い。
+- v0.1.7（2022-10）で3ケースとも約4割遅くなり、v4.25.0 まで大きくは回復しなかった。
+  v4.26.0 で hole と spacecraft は v0.1.x と同程度に戻り、probe は v0.1.x の1.6倍以上になった。
+- v0.8.0〜v1.1.1 には大きく遅い版がある（probe の v0.9.x は v4.26.0 の0.02倍）。
+- probe の v4.8.0〜v4.13.10 と spacecraft の v4.7.0〜v4.16.2 は異常終了または打ち切りで計測値がない。
+- 同じ版の3回の幅は処理速度の中央値の16〜24％。十数％以内の版間差はこの計測では判別できない。
 
-## 📂 Repository Structure
+主な版の処理速度（3回の中央値、Mpart/s）。括弧内は同じ割り当てでの v4.26.0 に対する速度比の中央値。
+
+| タグ | 公開日 | hole | probe | spacecraft |
+|---|---|---:|---:|---:|
+| v0.1.6 | 2022-08-10 | 396 (1.11) | 510 (0.59) | 529 (1.12) |
+| v0.1.7 | 2022-10-20 | 305 (0.68) | 289 (0.34) | 347 (0.65) |
+| v2.0.0 | 2025-05-26 | 361 (0.82) | 346 (0.38) | 322 (0.72) |
+| v3.7.2 | 2026-03-09 | 306 (0.60) | 317 (0.37) | 306 (0.58) |
+| v4.20.0 | 2026-10-15 | 277 (0.56) | 340 (0.38) | 274 (0.50) |
+| v4.25.0 | 2026-11-30 | 253 (0.61) | 338 (0.38) | 270 (0.52) |
+| **v4.26.0** | 2026-12-07 | **455** | **873** | **498** |
+
+全タグの値、失敗・打ち切りの内訳、ばらつき、短縮計測の妥当性は
+[docs/release-history-20261208.md](docs/release-history-20261208.md) にまとめた。
+
+## 計測ケース
+
+各ケースの格子、初期粒子数、MPI 領域分割は `experiments/exp_<case>/plasma.preinp` に揃えた。
+短縮版は新規計算から下表のステップ数だけ進め、最終粒子スナップショットの保存を無効にする。
+
+| ケース | 格子 | 初期粒子数（入力、2種合計） | MPI × OpenMP | ノード | 短縮ステップ | 元のステップ |
+|---|---:|---:|---:|---:|---:|---:|
+| hole | 32 × 32 × 256 | 26,214,400 | 128 × 1 | 2 | 1,000 | 100,000 |
+| probe | 128 × 128 × 126 | 206,438,400 | 112 × 1 | 1 | 150 | 20,000 |
+| spacecraft | 128 × 128 × 126 | 264,241,152 | 112 × 1 | 1 | 120 | 10,000 |
+
+処理速度は、処理した実粒子の延べ数をメインループの秒数で割った値（Mpart/s）。
+速度比は、同じ割り当てで測った基準版のメインループ秒を比較版のメインループ秒で割った値。
+
+## 使い方
+
+```bash
+module switch SysG SysA
+partition=gr10451a
+build_dir=benchmark-runs/releases
+
+# タグごとにビルド（計算ノードで実行）
+mkdir -p "$build_dir"
+for tag in v4.26.0 v4.25.0; do
+  sbatch -p "$partition" --rsc p=1:t=16:c=16 -t 0:25:00 \
+    -o "$build_dir/build.%j.log" scripts/build-releases.sh ../MPIEMSES3D "$build_dir" "$tag"
+done
+
+# ビルドの完了後、先頭タグを基準版として計画・投入し、全ジョブの完了後に集計
+campaign=benchmark-runs/release-comparison
+python3.11 scripts/benchmark.py plan "$campaign" v4.26.0 v4.25.0 --build-dir "$build_dir"
+python3.11 scripts/benchmark.py submit "$campaign" --partition "$partition"
+python3.11 scripts/benchmark.py report "$campaign" --plot
+```
+
+全リリースの推移（`release-history.py`）、反復計測とエラーバー（`release-repeats.py`）、
+計測区間の確認、結果の保存までの手順は [docs/running.md](docs/running.md)。
+
+## 構成
 
 ```
-benchmark-harness/
-├── experiments/        # Per-experiment parameter sets & job scripts
-│   ├── exp_probe/      # e.g. probe deployment scenario
-│   │   ├── params.yaml
-│   │   └── job-camphor.sh      # Slurm/PBS submission script for camphor
-│   ├── exp_hole/       # e.g. lunar cavity scenario
-│   │   └── ...
-│   └── exp_spacecraft/ # e.g. spacecraft flyby scenario
-│       └── ...
-├── results/            # Archived outputs (gprof, timings, metadata)
-│   ├── exp_probe/
-│   │   └── gprof_2.0.0_hpc1.txt
-│   ├── exp_hole/
-│   └── exp_spacecraft/
-├── scripts/            # Utility scripts for archiving & plotting
-│   ├── archive_gprof.sh      # Move gprof.txt → results/.../gprof_<ver>_<host>.txt
-│   └── gprof_compare.py      # Build stacked bar charts across versions/hosts
-└── Makefile            # Targets to run all experiments and generate comparisons
+experiments/exp_<case>/       ケースの入力テンプレート（plasma.preinp）
+scripts/                      ビルド、計測、集計、作図
+release-skips.csv             計測から外す既知の不具合（version,case,reason）
+results/release-history/      全リリース計測の図と集計表（日付ごと）
+results/exp_<case>/           旧 gprof 計測
+docs/                         計測手順と結果の説明
+benchmark-runs/               ビルドと実行ログ（Git 管理外）
 ```
 
----
+## 旧 gprof 計測
 
-## 🛠 Prerequisites
+`results/exp_*/` にある gprof ログは過去のプロファイリング結果（`-pg` ビルド）。
+図は `make compare_all` で再生成でき、`main` への push 時に GitHub Actions でも更新される。
 
-* **Linux/macOS** with Bash, GNU Make
-* **Python 3.7+** with:
-  * `pandas`
-  * `matplotlib`
-  * `camptools`
-  * `gprof2dot` (if you want to visualize call graphs separately)
-* **MPI environment** and job scheduler (Slurm, PBS, etc.)
-* **Simulation binary** (e.g. `mpiemses3D`) compiled with profiling option `-pg` available from `mymkdir --key emses` command
-
----
-
-## 🚀 Quickstart
-
-1. **Prepare your executable**
-
-   * Build simulation binary (e.g. `mpiemses3D`)
-
-2. **Run all benchmarks**
-
-   ```bash
-   make exp_all
-   ```
-
-   This will:
-
-   * Create working directories via `mymkdir`
-   * Generate input files via `preinp`
-   * Submit jobs (`mysbatch job-camphor.sh`) for each experiment
-
-3. **Archive profiling output**
-   At the end of each `job.sh`, include:
-
-   ```bash
-   ../../scripts/archive_gprof.sh ./mpiemses3D gprof.txt
-   ```
-
-   This moves `gprof.txt` into `results/<experiment>/gprof_<version>_<hostname>.txt`.
-
-4. **Generate comparison charts**
-
-   ```bash
-   make compare_probe
-   make compare_hole
-   make compare_spacecraft
-   ```
-
-   Or all at once:
-
-   ```bash
-   make compare_all
-   ```
-
-5. **View the plots**
-   The PNG files `gprof_compare_<experiment>.png` will show stacked bar charts of top‑N functions + others across versions and hosts.
-
+| hole | probe | spacecraft |
+|---|---|---|
+| [図](results/exp_hole/gprof_compare_hole.png) | [図](results/exp_probe/gprof_compare_probe.png) | [図](results/exp_spacecraft/gprof_compare_spacecraft.png) |

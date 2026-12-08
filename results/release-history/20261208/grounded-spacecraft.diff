@@ -1,0 +1,12 @@
+--- floating spacecraft
++++ grounded spacecraft
+@@ -110,7 +110,8 @@
+   npc         = 4,
+   npcg        = 1,
+   pcgs(1)     = 4,
+-  mtd_vchg(1) = 0,
++  mtd_vchg(1) = -1,
++  pfixed(1) = 0.0d0,
+ 
+   geotype(1)  = 2,
+   bdyalign(1)   = 3,

@@ -1,0 +1,2 @@
+version,case,reason
+v0.1.0,spacecraft,Background charge is held at zero before step 2000 in this tag and the floating potential differs in sign from v4.26.0
