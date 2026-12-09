@@ -180,6 +180,46 @@ python3.11 scripts/release-repeats.py report "$repeats" --plot
 3回揃っていない点は白抜きで示す。`repeats-summary.csv` に測定回数と集計値、
 `samples.csv` に各測定のジョブID、入力のハッシュ、メインループ時間を記録する。
 
+## 新しいリリースの追加
+
+既存の履歴と同じ入力・基準版で、新しく公開されたタグだけを計測して推移に加える。
+各ケースで基準版と新しいタグを同じ割り当てで実行し、別々の割り当てで3回繰り返す。
+
+```bash
+module switch SysG SysA
+partition=gr10451a
+source_repo=../MPIEMSES3D
+history=$(realpath benchmark-runs/20261208-release-history)
+repeats=$(realpath benchmark-runs/20261208-release-repeats)
+tag=v4.27.0
+
+# 公開済みリリースのうち、カタログにないタグを追加する（added.txt に一覧を書く）
+git -C "$source_repo" fetch origin tag "$tag"
+gh release list -R CS12-Laboratory/MPIEMSES3D --limit 200 \
+  --json tagName,isDraft,isPrerelease,publishedAt > "$history/github-releases-$tag.json"
+python3.11 scripts/release-history.py "$history" \
+  --published "$history/github-releases-$tag.json" --source-repo "$source_repo" --extend
+
+sbatch -p "$partition" --rsc p=1:t=16:c=16 -t 0:25:00 -o "$history/logs/build.%j.log" \
+  scripts/build-releases.sh "$(realpath "$source_repo")" "$history/builds" "$tag"
+
+# ビルドの完了後
+python3.11 scripts/benchmark.py plan "$history/campaigns/$tag" v4.26.0 "$tag" \
+  --catalog "$history/releases.json" --build-dir "$history/builds" --repeat 3 --timeout 210
+python3.11 scripts/benchmark.py submit "$history/campaigns/$tag" \
+  --partition "$partition" --array-parallel 3
+
+# 全ジョブの完了後
+python3.11 scripts/release-history.py "$history" --plot
+python3.11 scripts/release-repeats.py extend "$repeats"
+python3.11 scripts/release-repeats.py report "$repeats" --plot
+```
+
+`release-history.py --extend` は既存のカタログに新しいタグを足す。基準版や入力は変えない。
+`release-repeats.py extend` は、反復計測の計画を作った後に履歴へ加わったタグと
+ケースの組を、同じ割り当てで基準版と比べた計測（最大3回）とともに対象へ加える。
+`report` はそれらを含めて中央値と範囲を集計し直す。基準版の計測回数も増える。
+
 ## 結果の保存
 
 `benchmark-runs/` はビルド・実行ログを含むため Git に入れない。

@@ -176,6 +176,42 @@ def submit(output, partition, dry_run):
             dry_run=dry_run, array_parallel=item["parallel"], afterany=[]))
 
 
+def extend(output):
+    """Adopt history results for releases added after the repeat plan was made."""
+    plan = benchmark.read_json(output / "repeats.json")
+    history = Path(plan["history"])
+    summary, reference_tag = read_summary(history)
+    valid = {(row["case"], row["version"]) for row in summary
+             if row["status"] in HISTORY.VALID_TIMINGS and not row["input_variant"]}
+    known = {(t["scenario"], t["case"], t["version"]) for t in plan["targets"]}
+    trials = defaultdict(dict)
+    for scenario, cohort in cohorts(history):
+        if scenario != "history":
+            continue
+        for row, _ in read_trials(scenario, cohort, reference_tag):
+            key = scenario, row["case"], row["version"]
+            if (row["version"] != reference_tag and key not in known
+                    and (row["case"], row["version"]) in valid and "paired_speed" in row
+                    and not row.get("input_variant")):
+                trials[key][row["job_id"]] = row
+    if not trials:
+        print("No new release/case results to adopt")
+        return
+    for (scenario, case, tag), rows in sorted(trials.items()):
+        binary = benchmark.digest(history / "builds" / tag / "mpiemses3D")
+        runs = sorted((r for r in rows.values() if r.get("binary_sha256") == binary),
+                      key=lambda r: int(r["job_id"]))[:REPEATS]
+        if not runs:
+            raise ValueError(f"{case}/{tag}: no run matches the archived executable")
+        if len({r["input_sha256"] for r in runs}) != 1:
+            raise ValueError(f"{case}/{tag}: runs use different inputs")
+        plan["targets"].append(dict(scenario=scenario, case=case, version=tag,
+                                    input_sha256=runs[0]["input_sha256"], binary_sha256=binary,
+                                    seed=runs))
+        print(f"{case} {tag}: {len(runs)} of {REPEATS} runs")
+    benchmark.write_json(output / "repeats.json", plan)
+
+
 def write_csv(path, rows, fields):
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", newline="") as stream:
@@ -309,6 +345,8 @@ def main():
     launch.add_argument("output", type=Path)
     launch.add_argument("--partition", required=True)
     launch.add_argument("--dry-run", action="store_true")
+    adopt = commands.add_parser("extend", help="Add releases measured after the repeat plan")
+    adopt.add_argument("output", type=Path)
     results = commands.add_parser("report")
     results.add_argument("output", type=Path)
     results.add_argument("--plot", action="store_true")
@@ -317,6 +355,8 @@ def main():
         prepare(args.history.resolve(), args.output.resolve())
     elif args.command == "submit":
         submit(args.output.resolve(), args.partition, args.dry_run)
+    elif args.command == "extend":
+        extend(args.output.resolve())
     else:
         report(args.output.resolve(), args.plot)
 

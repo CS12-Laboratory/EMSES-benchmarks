@@ -33,20 +33,34 @@ STATUS_COLORS = {
 VALID_TIMINGS = {"ok", "loop_only"}
 
 
-def make_catalog(root, source, published, reuse):
-    def git(*args):
-        return subprocess.check_output(["git", "-C", source, *args], text=True).strip()
-
+def published_releases(published):
     releases = [item for item in benchmark.read_json(published)
                 if not item["isDraft"] and not item["isPrerelease"]
                 and benchmark.TAG.fullmatch(item["tagName"])]
     releases.sort(key=lambda item: tuple(map(int, item["tagName"][1:].lstrip(".").split("."))))
     if not releases:
         raise ValueError("No published simulation release tags")
-    root.mkdir(parents=True)
-    (root / "builds").mkdir()
-    (root / "logs").mkdir()
-    catalog = []
+    return releases
+
+
+def make_catalog(root, source, published, reuse, extend=False):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", source, *args], text=True).strip()
+
+    releases = published_releases(published)
+    if extend:
+        # Append newly published tags to an existing sweep with the same reference.
+        catalog = benchmark.read_json(root / "releases.json")
+        known = {entry["tag"] for entry in catalog}
+        releases = [item for item in releases if item["tagName"] not in known]
+        if not releases:
+            print("No new release tags")
+            return
+    else:
+        root.mkdir(parents=True)
+        (root / "builds").mkdir()
+        (root / "logs").mkdir()
+        catalog = []
     groups = {"pinned": [], "unpinned": [], "legacy": []}
     for item in releases:
         tag = item["tagName"]
@@ -69,7 +83,14 @@ def make_catalog(root, source, published, reuse):
             groups[group].append(tag)
         catalog.append({"tag": tag, "published_at": item["publishedAt"],
                         "commit": commit, "build_group": group})
+    if extend:
+        catalog.sort(key=lambda entry: tuple(map(int, entry["tag"][1:].lstrip(".").split("."))))
     benchmark.write_json(root / "releases.json", catalog)
+    if extend:
+        added = [item["tagName"] for item in releases]
+        (root / "added.txt").write_text("".join(f"{tag}\n" for tag in added))
+        print(f"Added {', '.join(added)} · {len(catalog)} release tags")
+        return
     for group, tags in groups.items():
         (root / f"{group}.txt").write_text("".join(f"{tag}\n" for tag in tags))
     print(f"{len(catalog)} release tags · " + ", ".join(f"{k} {len(v)}" for k, v in groups.items()))
@@ -275,11 +296,13 @@ def main():
     parser.add_argument("--published", type=Path, help="Create a catalog from GitHub release JSON")
     parser.add_argument("--source-repo", type=Path, help="Repository containing the release tags")
     parser.add_argument("--reuse-builds", type=Path, help="Existing build directory")
+    parser.add_argument("--extend", action="store_true",
+                        help="Append tags missing from an existing catalog and list them in added.txt")
     args = parser.parse_args()
     if args.published:
         if not args.source_repo:
             parser.error("--published requires --source-repo")
-        make_catalog(args.directory, args.source_repo, args.published, args.reuse_builds)
+        make_catalog(args.directory, args.source_repo, args.published, args.reuse_builds, args.extend)
         return
     rows, reference = history_rows(args.directory)
     output = args.directory / "trend.csv"
