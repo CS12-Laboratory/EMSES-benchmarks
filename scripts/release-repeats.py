@@ -187,18 +187,12 @@ def write_csv(path, rows, fields):
 
 def plot_report(path, rows, metric, reference_tag):
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 
     fig, axes = plt.subplots(len(benchmark.CASES), figsize=(16, 9), sharex=True)
-    y_ticks = (0.03, 0.1, 0.3, 0.5, 1, 2, 3) if metric == "paired_speed" else (10, 30, 100, 300, 500, 1000)
     for case, ax in zip(benchmark.CASES, axes):
         case_rows = [r for r in rows if r["scenario"] == "history" and r["case"] == case]
         center = metric + "_median"
         ax.set_title(case, loc="left")
-        ax.set_yscale("log")
-        ax.yaxis.set_major_locator(FixedLocator(y_ticks))
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))
-        ax.yaxis.set_minor_formatter(NullFormatter())
         ax.grid(axis="y", alpha=0.22)
         if metric == "paired_speed":
             ax.axhline(1, color="#8694a3", linestyle="--", linewidth=1)
@@ -217,6 +211,7 @@ def plot_report(path, rows, metric, reference_tag):
             ax.errorbar(positions, values, yerr=[low, high], fmt="o",
                         markersize=3.4, capsize=2, color="#08776c", ecolor="#759795",
                         elinewidth=1, label="At least 3 runs")
+        ax.set_ylim(bottom=0)
         ax.set_ylabel("Speed / " + reference_tag if metric == "paired_speed" else "Mpart/s")
     tags = [r["version"] for r in case_rows]
     landmarks = {"v0.9.0", "v1.0.0", "v2.0.0", "v3.0.0", "v4.0.0", "v4.7.0", "v4.16.3"}
