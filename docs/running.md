@@ -194,7 +194,7 @@ repeats=$(realpath benchmark-runs/20261208-release-repeats)
 tag=v4.27.0
 
 # 公開済みリリースのうち、カタログにないタグを追加する（added.txt に一覧を書く）
-git -C "$source_repo" fetch origin tag "$tag"
+git -C "$source_repo" fetch https://github.com/CS12-Laboratory/MPIEMSES3D.git tag "$tag"
 gh release list -R CS12-Laboratory/MPIEMSES3D --limit 200 \
   --json tagName,isDraft,isPrerelease,publishedAt > "$history/github-releases-$tag.json"
 python3.11 scripts/release-history.py "$history" \

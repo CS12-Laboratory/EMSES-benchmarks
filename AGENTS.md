@@ -34,7 +34,7 @@ history=$(realpath benchmark-runs/20261208-release-history)
 repeats=$(realpath benchmark-runs/20261208-release-repeats)
 tag=vX.Y.Z
 
-git -C "$source_repo" fetch origin tag "$tag"
+git -C "$source_repo" fetch https://github.com/CS12-Laboratory/MPIEMSES3D.git tag "$tag"
 gh release list -R CS12-Laboratory/MPIEMSES3D --limit 200 \
   --json tagName,isDraft,isPrerelease,publishedAt > "$history/github-releases-$tag.json"
 cp "$history/releases.json" "$history/releases.before-$tag.json"
@@ -42,6 +42,7 @@ cp "$repeats/repeats.json" "$repeats/repeats.before-$tag.json"
 python3.11 scripts/release-history.py "$history" \
   --published "$history/github-releases-$tag.json" --source-repo "$source_repo" --extend
 cat "$history/added.txt"         # 追加されたタグ。未計測の公開タグが他にあればここに並ぶ
+# 測らないタグは、--published に渡す JSON から外してから --extend する（v4.29.0〜v4.31.1 は 2026-12-23 に外した）
 
 build_job=$(sbatch --parsable -p "$partition" --rsc p=1:t=16:c=16 -t 0:25:00 \
   -o "$history/logs/build.%j.log" scripts/build-releases.sh \
