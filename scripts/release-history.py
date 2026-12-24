@@ -182,7 +182,9 @@ def history_rows(root):
             case = job["case"]
             if input_hashes.setdefault(case, job["input_sha256"]) != job["input_sha256"]:
                 raise ValueError(f"{cohort}: different workload for case {case}")
-        rows = benchmark.collect(cohort)
+        # Runs with extra environment variables are not a release of their own.
+        rows = [row for row in benchmark.collect(cohort)
+                if row["version"] not in plan.get("environment", {})]
         for row in rows:
             if row["status"] == "ok":
                 if row["commit"] != versions[row["version"]]:

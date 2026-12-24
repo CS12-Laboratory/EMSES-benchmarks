@@ -35,13 +35,15 @@ def cohorts(history):
             yield scenario, history / scenario
 
 
-def read_trials(scenario, cohort, reference_tag):
+def read_trials(scenario, cohort, reference_tag, variants=False):
     plan = benchmark.read_json(cohort / "plan.json")
     if plan["reference"] != reference_tag:
         raise ValueError(f"{cohort}: expected reference {reference_tag}")
     for job in plan["jobs"]:
         results = {}
         for tag in job["versions"]:
+            if tag in plan.get("environment", {}) and not variants:
+                continue
             result = cohort / job["key"] / tag / "result.json"
             if not result.is_file():
                 continue
@@ -212,6 +214,35 @@ def extend(output):
     benchmark.write_json(output / "repeats.json", plan)
 
 
+def variant_rows(history, reference_tag):
+    """Runs of a release with environment variables, against its default run in the same allocation."""
+    groups = defaultdict(list)
+    for scenario, cohort in cohorts(history):
+        if scenario != "history":
+            continue
+        environment = benchmark.read_json(cohort / "plan.json").get("environment", {})
+        trials = [row for row, _ in read_trials(scenario, cohort, reference_tag, variants=True)]
+        default = {(row["job_id"], row["version"]): row for row in trials}
+        for row in trials:
+            base = default.get((row["job_id"], row["version"].partition("+")[0]))
+            if row["version"] in environment and base:
+                row["speed_vs_default"] = base["loop_s"] / row["loop_s"]
+                row["default_loop_s"] = base["loop_s"]
+                groups[row["case"], row["version"]].append(row)
+    order = list(benchmark.CASES)
+    for (case, label), runs in sorted(groups.items(), key=lambda item: (item[0][1], order.index(item[0][0]))):
+        runs.sort(key=lambda row: int(row["job_id"]))
+        out = dict(case=case, version=label, samples=len(runs),
+                   environment=" ".join(f"{k}={v}" for k, v in runs[0]["environment"].items()),
+                   job_ids=" ".join(row["job_id"] for row in runs))
+        for metric in ("speed_vs_default", "paired_speed", "mpart_per_s", "loop_s", "default_loop_s"):
+            values = [row[metric] for row in runs if metric in row]
+            if values:
+                out.update({metric + "_median": median(values), metric + "_min": min(values),
+                            metric + "_max": max(values)})
+        yield out
+
+
 def write_csv(path, rows, fields):
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", newline="") as stream:
@@ -325,6 +356,13 @@ def report(output, plot):
     write_csv(output / "repeats-summary.csv", rows,
               ("scenario", "case", "version", "status", "samples", "job_ids",
                *(f"{metric}_{stat}" for metric in metrics for stat in ("median", "min", "max"))))
+    extra = list(variant_rows(history, reference_tag))
+    if extra:
+        write_csv(output / "variants.csv", extra,
+                  ("case", "version", "environment", "samples", "job_ids",
+                   *(f"{metric}_{stat}" for metric in ("speed_vs_default", "paired_speed", "mpart_per_s",
+                                                       "loop_s", "default_loop_s")
+                     for stat in ("median", "min", "max"))))
     if plot:
         for filename, metric in (("trend-error-bars.png", "paired_speed"),
                                  ("throughput-error-bars.png", "mpart_per_s")):

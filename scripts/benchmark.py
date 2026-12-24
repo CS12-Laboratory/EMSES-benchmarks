@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {"hole": 1000, "probe": 150, "spacecraft": 120}
 TAG = re.compile(r"v\.?\d+\.\d+\.\d+")
+VARIANT = re.compile(r"(v\.?\d+\.\d+\.\d+)\+[a-z0-9-]+")
 STEP = re.compile(r"^\s*\*{4} step -+\s+(\d+)\s*$", re.MULTILINE)
 LOOP_TIME = re.compile(r"^\s*time main loop\s+(\S+)\s*$", re.MULTILINE)
 GRID = re.compile(r"^\s*nx,ny,nz\s*=\s*(\d+)\s+(\d+)\s+(\d+)\s*$", re.MULTILINE)
@@ -101,6 +102,16 @@ def prepare(args):
             raise ValueError(f"Expected --steps CASE=POSITIVE_INTEGER, got {option}")
         steps[case] = int(value)
 
+    environment = {}
+    for option in args.variant:
+        label, *settings = option.split(":")
+        match = VARIANT.fullmatch(label)
+        pairs = [setting.partition("=") for setting in settings]
+        if (not match or match[1] not in versions or label in environment or not pairs
+                or any(not re.fullmatch(r"[A-Z][A-Z0-9_]*", name) or not sep for name, sep, _ in pairs)):
+            raise ValueError(f"Expected --variant TAG+NAME:VARIABLE=VALUE[:...] of a listed tag, got {option}")
+        environment[label] = {name: value for name, _, value in pairs}
+
     decompositions = {}
     for option in args.nodes:
         case, sep, value = option.partition("=")
@@ -172,17 +183,27 @@ def prepare(args):
         blocks = [others[i:i + size] for i in range(0, len(others), size)] or [[]]
         for block, members in enumerate(blocks, 1):
             group = ([reference] if reference in available else []) + members
+            # A variant runs right after its own release, in the same allocation.
+            group = [item for version in group
+                     for item in (version, *(v for v in environment if v.partition("+")[0] == version))]
             if not group:
                 continue
             for repeat in range(1, args.repeat + 1):
                 jobs.append(dict(config, block=block, repeat=repeat,
                                  key=f"{case}-b{block}-r{repeat}",
                                  versions=group if repeat % 2 else group[::-1],
-                                 input_overrides={v: variants[v] for v in group if v in variants}))
+                                 input_overrides={v: variants[v.partition("+")[0]] for v in group
+                                                  if v.partition("+")[0] in variants}))
 
-    write_json(campaign / "plan.json", {"reference": reference, "builds": builds,
-                                      "jobs": jobs, "excluded": excluded,
-                                      "timeout": args.timeout})
+    for label in environment:
+        tag = label.partition("+")[0]
+        if tag in builds:
+            builds[label] = builds[tag]
+    plan = {"reference": reference, "builds": builds, "jobs": jobs, "excluded": excluded,
+            "timeout": args.timeout}
+    if environment:
+        plan["environment"] = environment
+    write_json(campaign / "plan.json", plan)
     print(f"{campaign}: {len(jobs)} jobs, {len(excluded)} excluded case/release pairs")
 
 
@@ -322,6 +343,7 @@ def run(args):
         output.mkdir(exist_ok=True)
         if (output / "result.json").is_file():
             continue
+        environment = plan.get("environment", {}).get(version, {})
         build = plan["builds"][version]
         binary = Path(build["binary"])
         row = {key: job[key] for key in ("case", "block", "repeat", "ranks", "grid",
@@ -329,6 +351,8 @@ def run(args):
         row.update(version=version, commit=build["commit"], decomposition=job.get("decomposition"),
                    input_sha256=job["input_sha256"],
                    job_id=os.environ["SLURM_JOB_ID"], nodes=os.environ["SLURM_JOB_NODELIST"])
+        if environment:
+            row["environment"] = environment
         print(f"{job['key']} {version}", flush=True)
         if not binary.is_file():
             row.update(status="unavailable", reason=f"Build produced no executable; see {binary.parent / 'build.log'}")
@@ -344,7 +368,7 @@ def run(args):
             inp = campaign / "inputs" / f"{job['case']}.inp"
             overrides = job.get("input_overrides", {})
             if version in overrides:
-                inp = inp.parent / version / inp.name
+                inp = inp.parent / version.partition("+")[0] / inp.name
                 row.update(input_sha256=overrides[version], input_variant=str(inp))
             shutil.copyfile(inp, output / "plasma.inp")
             if digest(output / "plasma.inp") != row["input_sha256"]:
@@ -356,7 +380,7 @@ def run(args):
                 with (output / "stdout.log").open("w") as out, (output / "stderr.log").open("w") as err:
                     start = time.monotonic()
                     result = subprocess.run(command, cwd=scratch, stdout=out, stderr=err,
-                                            env=dict(os.environ, LC_ALL="C"))
+                                            env=dict(os.environ, LC_ALL="C", **environment))
                     row["wall_s"] = time.monotonic() - start
                 row["exit_code"] = result.returncode
                 stderr = (output / "stderr.log").read_text(errors="replace")
@@ -415,7 +439,8 @@ def plot(rows, output):
         for row in rows:
             if row["case"] == case and "speedup" in row:
                 values.setdefault(row["version"], []).append(row["speedup"])
-        tags = sorted(values, key=lambda tag: tuple(map(int, tag[1:].lstrip(".").split("."))))
+        tags = sorted(values, key=lambda tag: (
+            tuple(map(int, tag.partition("+")[0][1:].lstrip(".").split("."))), tag))
         ax.axhline(1, color="#64748b", linewidth=1)
         for i, tag in enumerate(tags):
             points = values[tag]
@@ -465,6 +490,8 @@ def main():
     plan.add_argument("--reference")
     plan.add_argument("--catalog", type=Path, help="Release JSON with expected commits for deferred builds")
     plan.add_argument("--input-overrides", type=Path, help="Directory of TAG/CASE.inp input variants")
+    plan.add_argument("--variant", action="append", default=[], metavar="TAG+NAME:VAR=VALUE[:...]",
+                      help="Run TAG once more with environment variables, next to its default run")
     plan.add_argument("--comparisons", type=int, default=2, help="Candidate tags per allocation")
     plan.add_argument("--case", action="append", choices=CASES)
     plan.add_argument("--steps", action="append", default=[], metavar="CASE=N")

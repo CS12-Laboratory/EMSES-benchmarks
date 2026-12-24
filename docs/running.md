@@ -71,6 +71,11 @@ python3.11 scripts/benchmark.py submit "$campaign" --partition "$partition"
 python3.11 scripts/benchmark.py report "$campaign" --plot
 ```
 
+同じ版を環境変数つきでもう一度測るには、`plan` に `--variant タグ+名前:変数=値` を付ける
+（例: `--variant v4.35.0+weights:MPIEMSES3D_REGION_COST_WEIGHTS=on`）。その版の既定の計測の隣で、同じ割り当ての中で走る。
+版の履歴（`trend.csv`、`repeats-summary.csv`、`samples.csv`、図）には入れず、
+`release-repeats.py report` が `variants.csv` に、同じ割り当ての既定の計測との比と一緒に出す。
+
 `plan` の先頭タグが既定の基準版。`--case probe` はケースの絞り込み、`--repeat 2` は独立した
 割り当てでの繰り返し（偶数回は実行順を反転）。再計測は別の campaign ディレクトリに保存する。
 既知の不具合や入力非互換は `release-skips.csv` に記録する。別の除外表は
