@@ -57,6 +57,10 @@ python3.11 scripts/benchmark.py submit "$history/campaigns/$tag" \
   --partition "$partition" --array-parallel 3 --afterany "$build_job"
 ```
 
+直前のタグとの数％の差を見るには、直前のタグも `plan` に並べて同じ割り当てで測る（v4.33.0 からそうしている）。
+環境変数で切り替える機能は `--variant` で測り、版の履歴には入れない（`docs/running.md`）。
+午後の計測は遅いランが混じって採れないことがあった（v4.34.0）。01:30 以降の開始で投入するとよい（`sbatch --begin`）。
+
 `plan` は `--catalog` があればビルド前でも作れる。`--afterany` でビルドの後に計測が走る。
 計測はケースごとに3要素のアレイ（hole 128ランク・2ノード、probe と spacecraft 112ランク、上限11分）。
 2回目の割り当ては実行順を逆にする。
@@ -74,6 +78,7 @@ v4.27.0 と v4.27.1 ではビルドが8〜9分、計測が1アレイ要素2〜3�
   直前のタグの campaign（`$history/campaigns/<直前のタグ>/`）の出力とも比べると、差がどの版で入ったか分かる。
   差があれば、出力桁での差か、丸め誤差の水準か、物理的に違うのかを報告書に書く。
   物理結果が違うと判断した組は `$history/physics-review.csv` に記録する。
+  `energy` の第2列（電場のエネルギー）は、v4.35.0 から表面にたまった電荷の電場を含むので、v4.34.0 までと値が違う。
   hole の `pbody` は v4.27.0 から v4.26.0 と値が異なる（v4.26.0 は全ステップで 0）。報告書に記載済みで、原因は未調査。
 - 失敗や打ち切りは結果から落とさない。再現する不具合は `release-skips.csv` に理由つきで記録する。
 
@@ -94,7 +99,7 @@ v4.26.0 の中央値・計測回数・ばらつきの値も少し動く。
 dest=results/release-history/20261208
 cp "$history"/{throughput,trend}.png "$repeats"/{throughput,trend}-error-bars.png "$dest/"
 for f in "$history"/trend.csv "$history"/physics-review.csv \
-         "$repeats"/repeats-summary.csv "$repeats"/samples.csv; do
+         "$repeats"/repeats-summary.csv "$repeats"/samples.csv "$repeats"/variants.csv; do
   sed "s#$PWD/##g" "$f" > "$dest/$(basename "$f")"
 done
 git diff --stat "$dest"          # 新しいタグと v4.26.0 の行だけが変わっていること
